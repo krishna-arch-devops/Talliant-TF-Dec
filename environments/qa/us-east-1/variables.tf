@@ -25,7 +25,7 @@ variable "codebuild_environment_values" {
       "talliant-screening-qa"     = ["DOCKERHUB_USERNAME", "DOCKERHUB_TOKEN"]
       "talliant-whatsapp-bot-qa"  = ["AWS_DEFAULT_REGION", "DOCKERHUB_USERNAME", "DOCKERHUB_TOKEN", "ACCOUNT_ID"]
     } : alltrue([for field in required : try(var.codebuild_environment_values[key][field] != null, false)])])
-    error_message = "Supply all reviewed codebuild_environment_values entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed codebuild_environment_values entries shown in terraform.tfvars.example."
   }
 }
 
@@ -50,7 +50,7 @@ variable "codebuild_buildspec" {
       "talliant-screening-qa",
       "talliant-whatsapp-bot-qa",
     ] : contains(keys(var.codebuild_buildspec), key)])
-    error_message = "Supply all reviewed codebuild_buildspec entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed codebuild_buildspec entries shown in terraform.tfvars.example."
   }
 }
 
@@ -71,7 +71,7 @@ variable "lambda_artifacts" {
       "Talliant-process-resume-upload-by-hr-qa",
       "qa_manual_interview",
     ] : try(var.lambda_artifacts[key] != null, false)])
-    error_message = "Supply all reviewed lambda_artifacts entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed lambda_artifacts entries shown in terraform.tfvars.example."
   }
 }
 
@@ -85,7 +85,7 @@ variable "lambda_environment" {
       "Talliant-process-resume-upload-by-hr-qa" = ["API_KEY", "PROCESS_RESUME_ENDPOINT"]
       "qa_manual_interview"                     = ["API_KEY", "BACKEND_BASE_URL", "TALLIANT_MONGO_URI"]
     } : alltrue([for field in required : try(var.lambda_environment[key][field] != null, false)])])
-    error_message = "Supply all reviewed lambda_environment entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed lambda_environment entries shown in terraform.tfvars.example."
   }
 }
 
@@ -120,6 +120,6 @@ variable "pipeline_action_configuration" {
       "whatsapp-qa/Source/Source"                                     = ["DetectChanges", "FullRepositoryId", "OutputArtifactFormat"]
       "whatsapp-qa/Approval/Approval"                                 = ["NotificationArn"]
     } : alltrue([for field in required : try(var.pipeline_action_configuration[key][field] != null, false)])])
-    error_message = "Supply all reviewed pipeline_action_configuration entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed pipeline_action_configuration entries shown in terraform.tfvars.example."
   }
 }

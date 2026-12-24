@@ -14,7 +14,7 @@ variable "codebuild_buildspec" {
     condition = alltrue([for key in [
       "Talliantwebsite-api",
     ] : contains(keys(var.codebuild_buildspec), key)])
-    error_message = "Supply all reviewed codebuild_buildspec entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed codebuild_buildspec entries shown in terraform.tfvars.example."
   }
 }
 
@@ -34,6 +34,6 @@ variable "pipeline_action_configuration" {
     condition = alltrue([for key, required in {
       "Talliantapi-web-pipeline/Source/Source" = ["DetectChanges", "FullRepositoryId", "OutputArtifactFormat"]
     } : alltrue([for field in required : try(var.pipeline_action_configuration[key][field] != null, false)])])
-    error_message = "Supply all reviewed pipeline_action_configuration entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed pipeline_action_configuration entries shown in terraform.tfvars.example."
   }
 }

@@ -21,7 +21,7 @@ variable "lambda_artifacts" {
     condition = alltrue([for key in [
       "manual_interview_lamda",
     ] : try(var.lambda_artifacts[key] != null, false)])
-    error_message = "Supply all reviewed lambda_artifacts entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed lambda_artifacts entries shown in terraform.tfvars.example."
   }
 }
 
@@ -34,6 +34,6 @@ variable "lambda_environment" {
     condition = alltrue([for key, required in {
       "manual_interview_lamda" = ["API_KEY", "BACKEND_BASE_URL", "TENANTS", "TALLIANT_MONGO_URI"]
     } : alltrue([for field in required : try(var.lambda_environment[key][field] != null, false)])])
-    error_message = "Supply all reviewed lambda_environment entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed lambda_environment entries shown in terraform.tfvars.example."
   }
 }

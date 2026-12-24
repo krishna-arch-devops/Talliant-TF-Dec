@@ -23,7 +23,7 @@ variable "codebuild_environment_values" {
       "talliant-screening-dev"    = ["DOCKERHUB_USERNAME", "DOCKERHUB_TOKEN"]
       "talliant-whatsapp-bot-dev" = ["AWS_DEFAULT_REGION", "DOCKERHUB_USERNAME", "DOCKERHUB_TOKEN", "ACCOUNT_ID"]
     } : alltrue([for field in required : try(var.codebuild_environment_values[key][field] != null, false)])])
-    error_message = "Supply all reviewed codebuild_environment_values entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed codebuild_environment_values entries shown in terraform.tfvars.example."
   }
 }
 
@@ -46,7 +46,7 @@ variable "codebuild_buildspec" {
       "talliant-screening-dev",
       "talliant-whatsapp-bot-dev",
     ] : contains(keys(var.codebuild_buildspec), key)])
-    error_message = "Supply all reviewed codebuild_buildspec entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed codebuild_buildspec entries shown in terraform.tfvars.example."
   }
 }
 
@@ -70,7 +70,7 @@ variable "lambda_artifacts" {
       "talliant-firm-plan-usage-reset-dev",
       "talliant-firm-plan-usage-reset-scheduler-dev",
     ] : try(var.lambda_artifacts[key] != null, false)])
-    error_message = "Supply all reviewed lambda_artifacts entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed lambda_artifacts entries shown in terraform.tfvars.example."
   }
 }
 
@@ -87,7 +87,7 @@ variable "lambda_environment" {
       "talliant-firm-plan-usage-reset-dev"           = ["MONGO_URI"]
       "talliant-firm-plan-usage-reset-scheduler-dev" = ["MONGO_URI", "AWS_ACCOUNT_ID", "LAMBDA_ARN_TO_INVOKE"]
     } : alltrue([for field in required : try(var.lambda_environment[key][field] != null, false)])])
-    error_message = "Supply all reviewed lambda_environment entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed lambda_environment entries shown in terraform.tfvars.example."
   }
 }
 
@@ -110,7 +110,7 @@ variable "pipeline_action_configuration" {
       "talliant-dev-proctoring-pipeline/Source/Source" = ["DetectChanges", "FullRepositoryId", "OutputArtifactFormat"]
       "whatsapp-dev/Source/Source"                     = ["DetectChanges", "FullRepositoryId", "OutputArtifactFormat"]
     } : alltrue([for field in required : try(var.pipeline_action_configuration[key][field] != null, false)])])
-    error_message = "Supply all reviewed pipeline_action_configuration entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed pipeline_action_configuration entries shown in terraform.tfvars.example."
   }
 }
 
@@ -123,6 +123,6 @@ variable "scheduler_target_inputs" {
     condition = alltrue([for key in [
       "dev_calling_cron_scheduler",
     ] : contains(keys(var.scheduler_target_inputs), key)])
-    error_message = "Supply all reviewed scheduler_target_inputs entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed scheduler_target_inputs entries shown in terraform.tfvars.example."
   }
 }

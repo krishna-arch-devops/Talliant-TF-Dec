@@ -19,7 +19,7 @@ variable "codebuild_buildspec" {
       "talliant-prod-chatbot",
       "talliantwebsite-prod",
     ] : contains(keys(var.codebuild_buildspec), key)])
-    error_message = "Supply all reviewed codebuild_buildspec entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed codebuild_buildspec entries shown in terraform.tfvars.example."
   }
 }
 
@@ -40,7 +40,7 @@ variable "lambda_artifacts" {
       "PROD-auto-scale-OUT",
       "PROD-auto-scale-in",
     ] : try(var.lambda_artifacts[key] != null, false)])
-    error_message = "Supply all reviewed lambda_artifacts entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed lambda_artifacts entries shown in terraform.tfvars.example."
   }
 }
 
@@ -54,7 +54,7 @@ variable "lambda_environment" {
       "PROD-auto-scale-OUT" = ["SERVICE_NAME", "API_URL", "CLUSTER_NAME", "KOKORO_MIN_TASKS", "SECRET_NAME", "AGENT_MIN_TASKS", "RECORDER_SERVICE", "LOOKAHEAD_MINUTES", "MIN_TASKS", "KOKORO_MAX_TASKS", "RECORDER_MIN_TASKS", "AGENT_INTERVIEWS_PER_TASK", "AGENT_MAX_TASKS", "KOKORO_INTERVIEWS_PER_TASK", "KOKORO_SERVICE", "RECORDER_INTERVIEWS_PER_TASK", "RECORDER_MAX_TASKS", "MAX_TASKS", "INTERVIEWS_PER_TASK", "TENANT_NAME", "AGENT_SERVICE"]
       "PROD-auto-scale-in"  = ["KOKORO_SERVICE", "CLUSTER_NAME", "RECORDER_WARM_STANDBY", "AGENT_WARM_STANDBY", "KOKORO_MIN_TASKS", "AGENT_MIN_TASKS", "RECORDER_SERVICE", "AGENT_SERVICE", "AWS_CLUSTER_REGION", "KOKORO_WARM_STANDBY", "RECORDER_MIN_TASKS"]
     } : alltrue([for field in required : try(var.lambda_environment[key][field] != null, false)])])
-    error_message = "Supply all reviewed lambda_environment entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed lambda_environment entries shown in terraform.tfvars.example."
   }
 }
 
@@ -72,7 +72,7 @@ variable "pipeline_action_configuration" {
       "talliant-web-prod-pipeline/Source/Source"                             = ["DetectChanges", "FullRepositoryId", "OutputArtifactFormat"]
       "talliant-web-prod-pipeline/Build/Build"                               = ["BuildspecOverride", "ServiceRoleArnOverride"]
     } : alltrue([for field in required : try(var.pipeline_action_configuration[key][field] != null, false)])])
-    error_message = "Supply all reviewed pipeline_action_configuration entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed pipeline_action_configuration entries shown in terraform.tfvars.example."
   }
 }
 

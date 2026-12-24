@@ -1,43 +1,62 @@
 # Talliant AWS infrastructure
 
-This repository describes the December 2026 AWS configuration in 14 independent Terraform roots. Start with the [root list](as-built/docs/roots.json) and the [configuration guide](as-built/README.md). Run Terraform from a specific root or use `-chdir` as shown below.
+This repository describes the December 2026 configuration in **14 independent Terraform roots**. Choose a workload or shared service in [roots.json](roots.json). Run Terraform in that directory. The repository top level holds shared configuration.
 
-## Repository structure
+## Where to work
 
-| Path under `as-built/` | Contents |
+```text
+environments/
+  dev/          ap-south-1/   us-east-1/
+  qa/           ap-south-1/   us-east-1/
+  prod/         ap-south-1/   us-east-1/
+shared/
+  ap-south-1/   network/      ecr/       platform/
+  us-east-1/    network/      ecr/       platform/
+  global/       identity/     dns-edge/
+modules/        Reusable Terraform resource definitions
+scripts/        Local configuration checks
+```
+
+| Change | Start here |
 | --- | --- |
-| `environments/{dev,qa,prod}/{ap-south-1,us-east-1}/` | Six workload roots. US Prod owns its VPC. |
-| `shared/{ap-south-1,us-east-1}/{network,ecr,platform}/` | Six regional roots for networking, repositories and shared services. Dev and QA share the US network. |
-| `shared/global/{identity,dns-edge}/` | Two global roots for IAM and DNS. |
-| `modules/` | Reusable resource definitions with typed inputs. |
-| `docs/` | Configuration gaps, resource ownership, import candidates and [future security work](as-built/docs/hardening.md). |
+| Workload configuration | [Dev](environments/dev/), [QA](environments/qa/) or [Prod](environments/prod/), then the region and service file |
+| Networking | [Mumbai](shared/ap-south-1/network/), [US Dev and QA](shared/us-east-1/network/) or [US Prod](environments/prod/us-east-1/networking.tf) |
+| Regional ECR and platform services | [Mumbai](shared/ap-south-1/) or [N. Virginia](shared/us-east-1/) |
+| IAM and DNS | [Identity](shared/global/identity/) or [DNS and edge](shared/global/dns-edge/) |
+| Common resource behavior | [Modules](modules/) |
 
-The [identity root](as-built/shared/global/identity/iam.tf) maps stable Terraform keys to managed, inline and trust policy JSON documents. Short filenames use `aps1` for Mumbai and `use1` for N. Virginia. A filename is independent of the AWS policy name and Terraform address.
+Each root uses local module paths. Map keys form part of resource addresses. In IAM policy filenames, `aps1` means Mumbai and `use1` means N. Virginia. Filenames are independent of AWS resource names.
 
-## Prerequisites
+## Providers and versions
 
-- Terraform CLI `>= 1.10, < 2.0`. These checks passed with 1.14.3 on Windows.
-- The pinned `hashicorp/aws` provider 6.75.0, available through the registry or an approved local mirror. Keep each root's `.terraform.lock.hcl`.
-- PowerShell for the commands below. Static validation requires no AWS credentials, application packages or secret values.
+[providers.tf.template](providers.tf.template) defines the account guard and AWS provider. [versions.tf.template](versions.tf.template) pins Terraform and the AWS provider. Each root includes ready-to-use copies because Terraform loads provider configurations from the selected root. Regional roots use their directory's region. Both global roots use `us-east-1`.
 
-The [account configuration](as-built/account.json) supplies the provider allowlist and same-account ARN components. Treat it as the identity of the captured environment. Changing it would redirect references. External account IDs, existing resource names, policy documents and historical inventory IDs remain literal. The [version template](as-built/versions.tf.template) and [platform settings](as-built/platform-versions.json) control version selection.
+- [account.json](account.json) supplies the allowed account and same-account ARN components. Changing it redirects references. External accounts and policy documents retain their captured values.
+- [platform-versions.json](platform-versions.json) holds Lambda runtimes, Fargate versions, CodeBuild images and database engine versions.
+- [Sync-Providers.ps1](scripts/Sync-Providers.ps1) checks the root files against the templates. After editing a template, run `./scripts/Sync-Providers.ps1 -Write` from the repository top level and review the changes. Keep each root's provider lock file under version control.
 
 ## Local validation
 
-From the repository root, run the following commands. They check formatting, install local modules and the locked provider with backend initialization disabled, and validate each root. They stop on the first failure.
+Use Terraform CLI 1.10 or later within the 1.x series, PowerShell and access to the locked AWS provider 6.75.0 through the registry or a local mirror. Validation requires no AWS credentials or application secrets.
+
+From the repository top level, run the following checks. For an already initialized checkout, the two initialization lines can be omitted.
 
 ```powershell
-terraform fmt -check -recursive as-built
+./scripts/Sync-Providers.ps1
+terraform fmt -check -recursive
 if ($LASTEXITCODE -ne 0) { throw 'Formatting check failed' }
 
-$roots = Get-Content -Raw -LiteralPath ./as-built/docs/roots.json | ConvertFrom-Json
+$roots = Get-Content -Raw -LiteralPath ./roots.json | ConvertFrom-Json
 foreach ($root in $roots) {
-    $dir = Join-Path ./as-built $root
-    terraform "-chdir=$dir" init -backend=false -input=false -lockfile=readonly
+    terraform "-chdir=$root" init -backend=false -input=false -lockfile=readonly
     if ($LASTEXITCODE -ne 0) { throw "Initialization failed in $root" }
-    terraform "-chdir=$dir" validate
+    terraform "-chdir=$root" validate
     if ($LASTEXITCODE -ne 0) { throw "Validation failed in $root" }
 }
 ```
 
-Keep `adoption_approved` false during review. Each root has a `terraform.tfvars.example` describing its input keys. Consult the [unresolved inputs](as-built/docs/unresolved-inputs.csv) before supplying configuration. Keep real variable files and credentials outside Git. Successful validation does not verify live AWS settings, state ownership or deployment readiness.
+## Inputs and ownership
+
+Keep `adoption_approved` false during review. See each root's `variables.tf` and `terraform.tfvars.example` for required input names and formats. Store credentials, actual variable files and Lambda packages outside Git. The Lambda ZIP hash must match the recorded deployment. For externally supplied ECS definitions, `containers/expected.json` describes the required names, images and secret references.
+
+Release automation controls ECS revisions. Scaling controllers and operations schedules own the desired count. Static validation cannot verify live configuration, ownership, permissions or deployment readiness.

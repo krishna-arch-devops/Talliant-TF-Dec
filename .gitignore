@@ -35,6 +35,18 @@ plan.json
 *.tfbackend
 backend.hcl
 *.backend.hcl
+backend-*.hcl
+backend.*.hcl
+terraform-provider-*_v*
+terraform.plan.*
+*.plan.json
+*.plan.out
+*.plan.txt
+plan.txt
+terraform-output.json
+terraform-outputs.json
+terraform-show.json
+terraform-debug.*
 override.tf
 override.tf.json
 *_override.tf
@@ -42,8 +54,16 @@ override.tf.json
 !.terraform.lock.hcl
 !*.tfvars.example
 !*.tfvars.json.example
+!*.tfbackend.example
+!backend*.example.hcl
+!/providers.tf.template
+!/versions.tf.template
 
 # Local handoffs, raw exports and packaged artifacts
+/docs/
+/as-built/docs/
+/artifacts/
+/evidence-output/
 /handoff/
 /discovery-source/
 /raw-evidence/

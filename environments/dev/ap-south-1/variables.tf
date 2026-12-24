@@ -5,19 +5,6 @@ variable "adoption_approved" {
   default     = false
 }
 
-variable "codebuild_environment_values" {
-  description = "Build environment settings by project and variable name. Inject credential bindings through the approved secure channel."
-  type        = map(map(string))
-  sensitive   = true
-  nullable    = false
-  validation {
-    condition = alltrue([for key, required in {
-      "talliant-qa-agent-build" = ["ENCRYPTION_KEY"]
-    } : alltrue([for field in required : try(var.codebuild_environment_values[key][field] != null, false)])])
-    error_message = "Supply all reviewed codebuild_environment_values entries listed in docs/unresolved-inputs.csv."
-  }
-}
-
 variable "codebuild_buildspec" {
   description = "Buildspec path or approved inline definition by CodeBuild project. Use null only for a confirmed project default."
   type        = map(string)
@@ -25,12 +12,13 @@ variable "codebuild_buildspec" {
   nullable    = false
   validation {
     condition = alltrue([for key in [
-      "talliant-qa-TTS-build",
-      "talliant-qa-agent-build",
-      "talliant-qa-egress-build",
-      "talliant-qa-interview-ui-build",
+      "talliant-dev-TTS-build",
+      "talliant-dev-agent-build",
+      "talliant-dev-egress-build",
+      "talliant-dev-interview-ui-build",
+      "talliant-dev-web",
     ] : contains(keys(var.codebuild_buildspec), key)])
-    error_message = "Supply all reviewed codebuild_buildspec entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed codebuild_buildspec entries shown in terraform.tfvars.example."
   }
 }
 
@@ -48,9 +36,25 @@ variable "lambda_artifacts" {
   nullable    = false
   validation {
     condition = alltrue([for key in [
-      "start-stop-QA-services",
+      "dev-auto-scale-in",
+      "dev-interview-capacity-scaler",
+      "start-stop-DEV-services",
     ] : try(var.lambda_artifacts[key] != null, false)])
-    error_message = "Supply all reviewed lambda_artifacts entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed lambda_artifacts entries shown in terraform.tfvars.example."
+  }
+}
+
+variable "lambda_environment" {
+  description = "Lambda environment settings by function and variable name. Supply through secure configuration."
+  type        = map(map(string))
+  sensitive   = true
+  nullable    = false
+  validation {
+    condition = alltrue([for key, required in {
+      "dev-auto-scale-in"             = ["KOKORO_SERVICE", "CLUSTER_NAME", "RECORDER_WARM_STANDBY", "AGENT_WARM_STANDBY", "KOKORO_MIN_TASKS", "AGENT_MIN_TASKS", "RECORDER_SERVICE", "AGENT_SERVICE", "AWS_CLUSTER_REGION", "KOKORO_WARM_STANDBY", "RECORDER_MIN_TASKS"]
+      "dev-interview-capacity-scaler" = ["KOKORO_SERVICE", "SERVICE_NAME", "MAX_TASKS", "API_URL", "CLUSTER_NAME", "INTERVIEWS_PER_TASK", "SECRET_NAME", "RECORDER_SERVICE", "AGENT_SERVICE", "LOOKAHEAD_MINUTES", "MIN_TASKS"]
+    } : alltrue([for field in required : try(var.lambda_environment[key][field] != null, false)])])
+    error_message = "Supply all reviewed lambda_environment entries shown in terraform.tfvars.example."
   }
 }
 
@@ -61,10 +65,10 @@ variable "pipeline_action_configuration" {
   nullable    = false
   validation {
     condition = alltrue([for key, required in {
-      "talliant-qa-interview-agent-pipeline/Source/Source"                 = ["DetectChanges", "FullRepositoryId", "OutputArtifactFormat"]
-      "talliant-qa-interview-agent-pipeline/Approval-Gate/Manual-Approval" = ["CustomData"]
+      "talliant-web-dev-pipeline/Source/Source" = ["DetectChanges", "FullRepositoryId", "OutputArtifactFormat"]
+      "talliant-web-dev-pipeline/Build/Build"   = ["ServiceRoleArnOverride"]
     } : alltrue([for field in required : try(var.pipeline_action_configuration[key][field] != null, false)])])
-    error_message = "Supply all reviewed pipeline_action_configuration entries listed in docs/unresolved-inputs.csv."
+    error_message = "Supply all reviewed pipeline_action_configuration entries shown in terraform.tfvars.example."
   }
 }
 

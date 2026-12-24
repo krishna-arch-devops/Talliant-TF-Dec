@@ -1,0 +1,196 @@
+# environments/dev/us-east-1
+# Keep sensitive values outside this file. Replace bracketed guidance before enabling a field.
+adoption_approved = false
+
+# Build environment settings by project and variable name. Inject credential bindings through the approved secure channel.
+# codebuild_environment_values = {
+#   "talliant-calling-dev" = {
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#   }
+#   "talliant-candidate-dev" = {
+#     "AWS_DEFAULT_REGION" = <string>
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#     "ACCOUNT_ID" = <string>
+#   }
+#   "talliant-crons-dev" = {
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#   }
+#   "talliant-email-dev" = {
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#   }
+#   "talliant-exotel-dev" = {
+#     "AWS_DEFAULT_REGION" = <string>
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#     "ACCOUNT_ID" = <string>
+#   }
+#   "talliant-frontend-dev" = {
+#     "AWS_DEFAULT_REGION" = <string>
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#     "ACCOUNT_ID" = <string>
+#   }
+#   "talliant-interview-dev" = {
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#   }
+#   "talliant-job-profile-dev" = {
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#     "GITHUB_USERNAME" = <string>
+#     "GITHUB_TOKEN" = <string>
+#   }
+#   "talliant-screening-dev" = {
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#   }
+#   "talliant-whatsapp-bot-dev" = {
+#     "AWS_DEFAULT_REGION" = <string>
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#     "ACCOUNT_ID" = <string>
+#   }
+# }
+
+# Buildspec path or approved inline definition by CodeBuild project. Use null only for a confirmed project default.
+# codebuild_buildspec = {
+#   "talliant-calling-dev" = <buildspec path, approved content or confirmed null>
+#   "talliant-candidate-dev" = <buildspec path, approved content or confirmed null>
+#   "talliant-crons-dev" = <buildspec path, approved content or confirmed null>
+#   "talliant-dev-proctoring-build" = <buildspec path, approved content or confirmed null>
+#   "talliant-email-dev" = <buildspec path, approved content or confirmed null>
+#   "talliant-exotel-dev" = <buildspec path, approved content or confirmed null>
+#   "talliant-frontend-dev" = <buildspec path, approved content or confirmed null>
+#   "talliant-interview-dev" = <buildspec path, approved content or confirmed null>
+#   "talliant-job-profile-dev" = <buildspec path, approved content or confirmed null>
+#   "talliant-screening-dev" = <buildspec path, approved content or confirmed null>
+#   "talliant-whatsapp-bot-dev" = <buildspec path, approved content or confirmed null>
+# }
+
+# Complete ECS container definitions as JSON array strings by family:revision. Required bindings are listed in containers/expected.json.
+# ecs_container_definitions = {
+#   "redis-task:5" = <container definitions JSON string>
+#   "talliant-calling-task-dev:229" = <container definitions JSON string>
+#   "talliant-candidate-portal-task-dev:123" = <container definitions JSON string>
+#   "talliant-crons-task-dev:235" = <container definitions JSON string>
+#   "talliant-dev-proctoring:20" = <container definitions JSON string>
+#   "talliant-email-task-dev:228" = <container definitions JSON string>
+#   "talliant-hr-dev-task:430" = <container definitions JSON string>
+#   "talliant-profile-task-dev:675" = <container definitions JSON string>
+# }
+
+# Local deployment ZIP paths by function name. Each archive must match its recorded SHA-256 digest.
+# lambda_artifacts = {
+#   "Talliant-process-resume-upload-by-hr-dev" = <local ZIP path>
+#   "dev_calling_cron" = <local ZIP path>
+#   "switch-talliant-interview-dev-taskdef" = <local ZIP path>
+#   "talliant-firm-plan-usage-reset-dev" = <local ZIP path>
+#   "talliant-firm-plan-usage-reset-scheduler-dev" = <local ZIP path>
+# }
+
+# Lambda environment settings by function and variable name. Supply through secure configuration.
+# lambda_environment = {
+#   "Talliant-process-resume-upload-by-hr-dev" = {
+#     "API_KEY" = <string>
+#     "PROCESS_RESUME_ENDPOINT" = <string>
+#   }
+#   "dev_calling_cron" = {
+#     "AI_CALL_BASE_URL" = <string>
+#     "EMAIL_TEMPLATE" = <string>
+#     "MANUAL_INTERVIEW" = <string>
+#     "PHONE_CALLING_WITH_INTERVIEW" = <string>
+#     "PROFILE_BASE_URL" = <string>
+#     "TALLIANT_MONGO_URI" = <string>
+#     "PHONE_CALLING" = <string>
+#     "ATS_SCREEN_BASE_URL" = <string>
+#     "DEV_PROFILE_URL" = <string>
+#     "API_KEY" = <string>
+#     "ATS_SCREENING" = <string>
+#     "INTERVIEW" = <string>
+#     "MANUAL_ATS_SCREENING" = <string>
+#     "TENANTS" = <string>
+#     "MANUAL_PHONE_CALLING" = <string>
+#     "EMAIL_SEND_BASE_URL" = <string>
+#     "UPLOAD_RESUME" = <string>
+#   }
+#   "switch-talliant-interview-dev-taskdef" = {
+#     "SERVICE" = <string>
+#     "CLUSTER" = <string>
+#   }
+#   "talliant-firm-plan-usage-reset-dev" = {
+#     "MONGO_URI" = <string>
+#   }
+#   "talliant-firm-plan-usage-reset-scheduler-dev" = {
+#     "MONGO_URI" = <string>
+#     "AWS_ACCOUNT_ID" = <string>
+#     "LAMBDA_ARN_TO_INVOKE" = <string>
+#   }
+# }
+
+# Additional action settings by pipeline/stage/action and field name. Existing settings take precedence.
+# pipeline_action_configuration = {
+#   "calling-dev/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "candidate-dev/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "crons-dev/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "email-dev/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "exotel-dev/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "frontend-dev/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "interview-dev/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "profile-dev/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "screening-dev/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "talliant-dev-proctoring-pipeline/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "whatsapp-dev/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+# }
+
+# Target payload strings by schedule name. Use null only for a confirmed absent payload.
+# scheduler_target_inputs = {
+#   "dev_calling_cron_scheduler" = <payload string or confirmed null>
+# }

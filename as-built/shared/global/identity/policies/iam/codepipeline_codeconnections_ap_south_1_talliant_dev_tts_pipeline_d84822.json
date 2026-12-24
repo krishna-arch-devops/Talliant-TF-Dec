@@ -1,0 +1,16 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "codeconnections:UseConnection",
+        "codestar-connections:UseConnection"
+      ],
+      "Resource": [
+        "arn:aws:codestar-connections:*:747901701678:connection/1a10939-b460-4381-8959-ef9da5d4fb66",
+        "arn:aws:codeconnections:*:747901701678:connection/1a10939-b460-4381-8959-ef9da5d4fb66"
+      ]
+    }
+  ]
+}

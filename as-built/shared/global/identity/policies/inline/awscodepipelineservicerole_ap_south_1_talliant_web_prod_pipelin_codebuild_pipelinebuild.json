@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole"
+      ],
+      "Resource": [
+        "arn:aws:iam::747901701678:role/service-role/codebuild-talliantwebsite-prod-service-role"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+# environments/qa/us-east-1
+# Keep sensitive values outside this file. Replace bracketed guidance before enabling a field.
+adoption_approved = false
+
+# Build environment settings by project and variable name. Inject credential bindings through the approved secure channel.
+# codebuild_environment_values = {
+#   "talliant-automation-qa" = {
+#     "AWS_DEFAULT_REGION" = <string>
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#     "ACCOUNT_ID" = <string>
+#   }
+#   "talliant-calling-qa" = {
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#   }
+#   "talliant-candidate-qa" = {
+#     "AWS_DEFAULT_REGION" = <string>
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#     "ACCOUNT_ID" = <string>
+#   }
+#   "talliant-crons-qa" = {
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#   }
+#   "talliant-email-qa" = {
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#   }
+#   "talliant-exotel-qa" = {
+#     "AWS_DEFAULT_REGION" = <string>
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#     "ACCOUNT_ID" = <string>
+#   }
+#   "talliant-frontend-qa" = {
+#     "AWS_DEFAULT_REGION" = <string>
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#     "ACCOUNT_ID" = <string>
+#   }
+#   "talliant-interview-qa" = {
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#   }
+#   "talliant-job-profile-qa" = {
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#     "GITHUB_USERNAME" = <string>
+#     "GITHUB_TOKEN" = <string>
+#   }
+#   "talliant-job-profile-test" = {
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#     "GITHUB_USERNAME" = <string>
+#     "GITHUB_TOKEN" = <string>
+#   }
+#   "talliant-screening-qa" = {
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#   }
+#   "talliant-whatsapp-bot-qa" = {
+#     "AWS_DEFAULT_REGION" = <string>
+#     "DOCKERHUB_USERNAME" = <string>
+#     "DOCKERHUB_TOKEN" = <string>
+#     "ACCOUNT_ID" = <string>
+#   }
+# }
+
+# Buildspec path or approved inline definition by CodeBuild project. Use null only for a confirmed project default.
+# codebuild_buildspec = {
+#   "talliant-automation-qa" = <buildspec path, approved content or confirmed null>
+#   "talliant-calling-qa" = <buildspec path, approved content or confirmed null>
+#   "talliant-candidate-qa" = <buildspec path, approved content or confirmed null>
+#   "talliant-crons-qa" = <buildspec path, approved content or confirmed null>
+#   "talliant-email-qa" = <buildspec path, approved content or confirmed null>
+#   "talliant-exotel-qa" = <buildspec path, approved content or confirmed null>
+#   "talliant-frontend-qa" = <buildspec path, approved content or confirmed null>
+#   "talliant-interview-qa" = <buildspec path, approved content or confirmed null>
+#   "talliant-job-profile-qa" = <buildspec path, approved content or confirmed null>
+#   "talliant-job-profile-test" = <buildspec path, approved content or confirmed null>
+#   "talliant-qa-proctoring-build" = <buildspec path, approved content or confirmed null>
+#   "talliant-screening-qa" = <buildspec path, approved content or confirmed null>
+#   "talliant-whatsapp-bot-qa" = <buildspec path, approved content or confirmed null>
+# }
+
+# Complete ECS container definitions as JSON array strings by family:revision. Required bindings are listed in containers/expected.json.
+# ecs_container_definitions = {
+#   "talliant-hr-QA-task:86" = <container definitions JSON string>
+#   "talliant-qa-proctoring:14" = <container definitions JSON string>
+# }
+
+# Local deployment ZIP paths by function name. Each archive must match its recorded SHA-256 digest.
+# lambda_artifacts = {
+#   "Talliant-process-resume-upload-by-hr-qa" = <local ZIP path>
+#   "qa_manual_interview" = <local ZIP path>
+# }
+
+# Lambda environment settings by function and variable name. Supply through secure configuration.
+# lambda_environment = {
+#   "Talliant-process-resume-upload-by-hr-qa" = {
+#     "API_KEY" = <string>
+#     "PROCESS_RESUME_ENDPOINT" = <string>
+#   }
+#   "qa_manual_interview" = {
+#     "API_KEY" = <string>
+#     "BACKEND_BASE_URL" = <string>
+#     "TALLIANT_MONGO_URI" = <string>
+#   }
+# }
+
+# Additional action settings by pipeline/stage/action and field name. Existing settings take precedence.
+# pipeline_action_configuration = {
+#   "calling-qa/Approval/Approval" = {
+#     "NotificationArn" = <string>
+#   }
+#   "calling-qa/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "candidate-qa/Approval/Approval" = {
+#     "NotificationArn" = <string>
+#   }
+#   "candidate-qa/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "cron-qa/Approval/Approval" = {
+#     "NotificationArn" = <string>
+#   }
+#   "cron-qa/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "email-qa/Approval/Approval" = {
+#     "NotificationArn" = <string>
+#   }
+#   "email-qa/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "exotel-qa/Approval/Approval" = {
+#     "NotificationArn" = <string>
+#   }
+#   "exotel-qa/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "frontend-qa/Approval/Approval" = {
+#     "NotificationArn" = <string>
+#   }
+#   "frontend-qa/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "interview-qa/Approval/Approval" = {
+#     "NotificationArn" = <string>
+#   }
+#   "interview-qa/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "profile-qa/Approval/Appproval" = {
+#     "NotificationArn" = <string>
+#   }
+#   "profile-qa/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "screening-qa/Approval/Approval" = {
+#     "NotificationArn" = <string>
+#   }
+#   "screening-qa/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "talliant-qa-proctoring-pipeline/Approval-Gate/Manual-Approval" = {
+#     "CustomData" = <string>
+#   }
+#   "talliant-qa-proctoring-pipeline/Build/Build" = {
+#     "BatchEnabled" = <string>
+#   }
+#   "talliant-qa-proctoring-pipeline/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+#   "whatsapp-qa/Approval/Approval" = {
+#     "NotificationArn" = <string>
+#   }
+#   "whatsapp-qa/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+# }

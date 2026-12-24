@@ -1,0 +1,62 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudWatchLogsCreateLogGroupGlobal",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CloudWatchLogsStreamAndPutEventsForBuild",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:ap-south-1:747901701678:log-group:/aws/codebuild/talliant-qa-interview-ui-build",
+        "arn:aws:logs:ap-south-1:747901701678:log-group:/aws/codebuild/talliant-qa-interview-ui-build:*"
+      ]
+    },
+    {
+      "Sid": "S3CodePipelineBucketsObjectAccess",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": [
+        "arn:aws:s3:::codepipeline-ap-south-1-*/*",
+        "arn:aws:s3:::talliant-qa-codepipeline-artifacts/*"
+      ]
+    },
+    {
+      "Sid": "S3CodePipelineBucketsBucketLevelAccess",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetBucketAcl",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": [
+        "arn:aws:s3:::codepipeline-ap-south-1-*",
+        "arn:aws:s3:::talliant-qa-codepipeline-artifacts"
+      ]
+    },
+    {
+      "Sid": "CodeBuildReportGroups",
+      "Effect": "Allow",
+      "Action": [
+        "codebuild:CreateReportGroup",
+        "codebuild:CreateReport",
+        "codebuild:UpdateReport",
+        "codebuild:BatchPutTestCases",
+        "codebuild:BatchPutCodeCoverages"
+      ],
+      "Resource": "arn:aws:codebuild:ap-south-1:747901701678:report-group/talliant-qa-interview-ui-build-*"
+    }
+  ]
+}

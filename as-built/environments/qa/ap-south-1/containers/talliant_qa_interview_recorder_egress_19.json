@@ -1,0 +1,42 @@
+[
+  {
+    "name": "talliant-qa-interview-recorder-egress",
+    "image": "747901701678.dkr.ecr.ap-south-1.amazonaws.com/talliant-interview-recording-egress-qa:ab8f18c0e473",
+    "cpu": 0,
+    "portMappings": [
+      {
+        "containerPort": 80,
+        "hostPort": 80,
+        "protocol": "tcp",
+        "name": "talliant-qa-interview-recorder-egress-80-tcp",
+        "appProtocol": "http"
+      }
+    ],
+    "essential": true,
+    "environmentFiles": [],
+    "mountPoints": [],
+    "volumesFrom": [],
+    "secrets": [
+      {
+        "name": "API_KEY",
+        "valueFrom": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/qa/recorder-djsokf:API_KEY::"
+      },
+      {
+        "name": "API_SECRET",
+        "valueFrom": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/qa/recorder-djsokf:API_SECRET::"
+      }
+    ],
+    "ulimits": [],
+    "logConfiguration": {
+      "logDriver": "awslogs",
+      "options": {
+        "awslogs-group": "/ecs/talliant-qa-interview-recorder-egress",
+        "awslogs-create-group": "true",
+        "awslogs-region": "ap-south-1",
+        "awslogs-stream-prefix": "ecs"
+      },
+      "secretOptions": []
+    },
+    "systemControls": []
+  }
+]

@@ -1,0 +1,27 @@
+# shared/us-east-1/platform
+# Keep sensitive values outside this file. Replace bracketed guidance before enabling a field.
+adoption_approved = false
+
+# Complete ECS container definitions as JSON array strings by family:revision. Required bindings are listed in containers/expected.json.
+# ecs_container_definitions = {
+#   "talliant-calling-task:55" = <container definitions JSON string>
+#   "talliant-candidate-portal-task:48" = <container definitions JSON string>
+#   "talliant-crons-task:60" = <container definitions JSON string>
+#   "talliant-email-task:50" = <container definitions JSON string>
+#   "talliant-profile-task:136" = <container definitions JSON string>
+# }
+
+# Local deployment ZIP paths by function name. Each archive must match its recorded SHA-256 digest.
+# lambda_artifacts = {
+#   "manual_interview_lamda" = <local ZIP path>
+# }
+
+# Lambda environment settings by function and variable name. Supply through secure configuration.
+# lambda_environment = {
+#   "manual_interview_lamda" = {
+#     "API_KEY" = <string>
+#     "BACKEND_BASE_URL" = <string>
+#     "TENANTS" = <string>
+#     "TALLIANT_MONGO_URI" = <string>
+#   }
+# }

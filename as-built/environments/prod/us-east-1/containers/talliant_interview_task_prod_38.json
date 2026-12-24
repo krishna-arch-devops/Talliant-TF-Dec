@@ -1,0 +1,80 @@
+[
+  {
+    "name": "talliant-interview-cont",
+    "image": "747901701678.dkr.ecr.us-east-1.amazonaws.com/talliant-interview:prod",
+    "cpu": 1024,
+    "memory": 3072,
+    "memoryReservation": 2048,
+    "portMappings": [
+      {
+        "containerPort": 8005,
+        "hostPort": 8005,
+        "protocol": "tcp",
+        "name": "http"
+      }
+    ],
+    "essential": true,
+    "mountPoints": [],
+    "volumesFrom": [],
+    "secrets": [
+      {
+        "name": "API_KEY",
+        "valueFrom": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/interview-prod-secrets:API_KEY::"
+      },
+      {
+        "name": "AZURE_APP_CLIENT_ID",
+        "valueFrom": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/interview-prod-secrets:AZURE_APP_CLIENT_ID::"
+      },
+      {
+        "name": "AZURE_APP_CLIENT_SECRET",
+        "valueFrom": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/interview-prod-secrets:AZURE_APP_CLIENT_SECRET::"
+      },
+      {
+        "name": "AZURE_APP_TENANT_ID",
+        "valueFrom": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/interview-prod-secrets:AZURE_APP_TENANT_ID::"
+      },
+      {
+        "name": "GOOGLE_API_KEY",
+        "valueFrom": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/interview-prod-secrets:GOOGLE_API_KEY::"
+      },
+      {
+        "name": "ORCHESTRATOR_API_KEY",
+        "valueFrom": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/interview-prod-secrets:ORCHESTRATOR_API_KEY::"
+      },
+      {
+        "name": "ORCHESTRATOR_URL",
+        "valueFrom": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/interview-prod-secrets:ORCHESTRATOR_URL::"
+      },
+      {
+        "name": "TALLIANT_MONGO_URI",
+        "valueFrom": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/interview-prod-secrets:TALLIANT_MONGO_URI::"
+      },
+      {
+        "name": "AWS_ACCESS_KEY_ID",
+        "valueFrom": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/interview-prod-secrets:AWS_ACCESS_KEY_ID::"
+      },
+      {
+        "name": "AWS_SECRET_ACCESS_KEY",
+        "valueFrom": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/interview-prod-secrets:AWS_SECRET_ACCESS_KEY::"
+      },
+      {
+        "name": "BUCKET_NAME",
+        "valueFrom": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/interview-prod-secrets:BUCKET_NAME::"
+      },
+      {
+        "name": "ENCRYPTION_KEY",
+        "valueFrom": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/interview-prod-secrets:ENCRYPTION_KEY::"
+      }
+    ],
+    "logConfiguration": {
+      "logDriver": "awslogs",
+      "options": {
+        "awslogs-group": "/ecs/talliant-interview-task-prod",
+        "awslogs-region": "us-east-1",
+        "awslogs-stream-prefix": "ecs"
+      },
+      "secretOptions": []
+    },
+    "systemControls": []
+  }
+]

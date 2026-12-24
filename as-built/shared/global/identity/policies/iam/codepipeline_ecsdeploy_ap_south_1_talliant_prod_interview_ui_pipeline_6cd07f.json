@@ -1,0 +1,44 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "TaskDefinitionPermissions",
+      "Effect": "Allow",
+      "Action": [
+        "ecs:DescribeTaskDefinition",
+        "ecs:RegisterTaskDefinition"
+      ],
+      "Resource": [
+        "*"
+      ]
+    },
+    {
+      "Sid": "ECSServicePermissions",
+      "Effect": "Allow",
+      "Action": [
+        "ecs:DescribeServices",
+        "ecs:UpdateService"
+      ],
+      "Resource": [
+        "arn:aws:ecs:*:747901701678:service/talliant-PROD-ecs-cluster/*"
+      ]
+    },
+    {
+      "Sid": "ECSTagResource",
+      "Effect": "Allow",
+      "Action": [
+        "ecs:TagResource"
+      ],
+      "Resource": [
+        "arn:aws:ecs:*:747901701678:task-definition/arn:aws:ecs:ap-south-1:747901701678:task-definition/talliant-PROD-interview-ui-task:1:*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "ecs:CreateAction": [
+            "RegisterTaskDefinition"
+          ]
+        }
+      }
+    }
+  ]
+}

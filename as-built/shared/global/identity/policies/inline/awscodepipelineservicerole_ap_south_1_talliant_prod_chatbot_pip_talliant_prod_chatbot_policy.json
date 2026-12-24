@@ -1,0 +1,25 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowPipelineToStartChatbotBuild",
+      "Effect": "Allow",
+      "Action": [
+        "codebuild:StartBuild",
+        "codebuild:BatchGetBuilds"
+      ],
+      "Resource": "arn:aws:codebuild:ap-south-1:747901701678:project/talliant-prod-chatbot"
+    },
+    {
+      "Sid": "AllowPipelineToPassChatbotCodeBuildRole",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-prod-chatbot-service-role",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "codebuild.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

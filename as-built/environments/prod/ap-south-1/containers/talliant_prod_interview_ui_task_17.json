@@ -1,0 +1,34 @@
+[
+  {
+    "name": "interview-ui",
+    "image": "747901701678.dkr.ecr.ap-south-1.amazonaws.com/talliant-interview-ui-prod:fd2ae65",
+    "cpu": 1024,
+    "memory": 2048,
+    "memoryReservation": 1024,
+    "portMappings": [
+      {
+        "containerPort": 80,
+        "hostPort": 80,
+        "protocol": "tcp",
+        "name": "interview-ui-80-tcp",
+        "appProtocol": "http"
+      }
+    ],
+    "essential": true,
+    "environmentFiles": [],
+    "mountPoints": [],
+    "volumesFrom": [],
+    "ulimits": [],
+    "logConfiguration": {
+      "logDriver": "awslogs",
+      "options": {
+        "awslogs-group": "/ecs/talliant-PROD-interview-ui-task",
+        "awslogs-create-group": "true",
+        "awslogs-region": "ap-south-1",
+        "awslogs-stream-prefix": "ecs"
+      },
+      "secretOptions": []
+    },
+    "systemControls": []
+  }
+]

@@ -1,0 +1,69 @@
+[
+  {
+    "name": "livekit-server-dev",
+    "image": "livekit/livekit-server:latest",
+    "cpu": 0,
+    "memoryReservation": 7168,
+    "portMappings": [
+      {
+        "containerPort": 7880,
+        "hostPort": 7880,
+        "protocol": "tcp",
+        "name": "7880",
+        "appProtocol": "http"
+      },
+      {
+        "containerPort": 7881,
+        "hostPort": 7881,
+        "protocol": "tcp",
+        "name": "7881",
+        "appProtocol": "http"
+      },
+      {
+        "containerPort": 50000,
+        "hostPort": 50000,
+        "protocol": "udp"
+      },
+      {
+        "containerPort": 50001,
+        "hostPort": 50001,
+        "protocol": "udp"
+      },
+      {
+        "containerPort": 50002,
+        "hostPort": 50002,
+        "protocol": "udp"
+      },
+      {
+        "containerPort": 50003,
+        "hostPort": 50003,
+        "protocol": "udp"
+      },
+      {
+        "containerPort": 3478,
+        "hostPort": 3478,
+        "protocol": "udp"
+      }
+    ],
+    "essential": true,
+    "command": [
+      "/livekit-server",
+      "--dev",
+      "--bind",
+      "0.0.0.0"
+    ],
+    "mountPoints": [],
+    "volumesFrom": [],
+    "logConfiguration": {
+      "logDriver": "awslogs",
+      "options": {
+        "awslogs-group": "/ecs/livekit-server-develop",
+        "awslogs-create-group": "true",
+        "awslogs-region": "ap-south-1",
+        "awslogs-stream-prefix": "ecs"
+      },
+      "secretOptions": []
+    },
+    "systemControls": []
+  }
+]

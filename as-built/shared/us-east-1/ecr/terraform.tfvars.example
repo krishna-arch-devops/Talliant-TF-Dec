@@ -1,0 +1,3 @@
+# shared/us-east-1/ecr
+# Keep sensitive values outside this file. Replace bracketed guidance before enabling a field.
+adoption_approved = false

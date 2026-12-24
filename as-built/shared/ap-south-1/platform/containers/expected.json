@@ -1,0 +1,16 @@
+{
+  "redis-chatbot-task:4": {
+    "redis-chatbot": {
+      "image": "public.ecr.aws/docker/library/redis:7-alpine",
+      "environment": [],
+      "secrets": {}
+    }
+  },
+  "Talliantweb-api-task:1": {
+    "Main": {
+      "image": "747901701678.dkr.ecr.ap-south-1.amazonaws.com/talliantwebsite-api:latest",
+      "environment": [],
+      "secrets": {}
+    }
+  }
+}

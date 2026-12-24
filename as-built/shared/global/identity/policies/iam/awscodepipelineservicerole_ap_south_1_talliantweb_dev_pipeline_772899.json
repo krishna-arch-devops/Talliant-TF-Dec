@@ -1,0 +1,40 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowS3BucketAccess",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetBucketVersioning",
+        "s3:GetBucketAcl",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": [
+        "arn:aws:s3:::codepipeline-ap-south-1-cecd3bdd2602-434b-bead-21c917fefa63"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "747901701678"
+        }
+      }
+    },
+    {
+      "Sid": "AllowS3ObjectAccess",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:PutObjectAcl",
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": [
+        "arn:aws:s3:::codepipeline-ap-south-1-cecd3bdd2602-434b-bead-21c917fefa63/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "747901701678"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "talliant-hr-QA-task:86": {
+    "talliant-hr-QA-cont": {
+      "image": "747901701678.dkr.ecr.us-east-1.amazonaws.com/talliant-hr-qa:56ffffe744199261223d7750cf229a5150b4ab7e",
+      "environment": [],
+      "secrets": {}
+    }
+  },
+  "talliant-qa-proctoring:14": {
+    "proctoring": {
+      "image": "747901701678.dkr.ecr.us-east-1.amazonaws.com/talliant-qa-proctoring:latest",
+      "environment": [
+        "AWS_DEFAULT_REGION",
+        "BUCKET_NAME",
+        "TENANTS"
+      ],
+      "secrets": {
+        "APPSYNC_API_KEY": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/qa/profile-vm4gCt:APPSYNC_API_KEY::",
+        "APPSYNC_EVENT_PUBLISH_ENDPOINT": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/qa/profile-vm4gCt:APPSYNC_EVENT_PUBLISH_ENDPOINT::",
+        "AWS_ACCESS_KEY_ID": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/qa/profile-vm4gCt:AWS_ACCESS_KEY_ID::",
+        "AWS_SECRET_ACCESS_KEY": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/qa/profile-vm4gCt:AWS_SECRET_ACCESS_KEY::",
+        "AZURE_OPENAI_API_KEY": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/qa/profile-vm4gCt:AZURE_OPENAI_API_KEY::",
+        "AZURE_OPENAI_API_VERSION": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/qa/profile-vm4gCt:AZURE_OPENAI_API_VERSION::",
+        "AZURE_OPENAI_CHAT_ENDPOINT": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/qa/profile-vm4gCt:AZURE_OPENAI_CHAT_ENDPOINT::",
+        "AZURE_OPENAI_DEPLOYMENT_NAME": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/qa/profile-vm4gCt:AZURE_OPENAI_DEPLOYMENT_NAME::",
+        "ENCRYPTION_KEY": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/qa/profile-vm4gCt:ENCRYPTION_KEY::",
+        "GOOGLE_API_KEY": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/qa/profile-vm4gCt:GOOGLE_API_KEY::",
+        "TALLIANT_MONGO_URI": "arn:aws:secretsmanager:us-east-1:747901701678:secret:talliant/qa/profile-vm4gCt:TALLIANT_MONGO_URI::"
+      }
+    }
+  }
+}

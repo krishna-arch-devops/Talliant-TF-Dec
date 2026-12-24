@@ -1,0 +1,122 @@
+{
+  "Talliantweb-dev-task:48": {
+    "Main": {
+      "image": "747901701678.dkr.ecr.ap-south-1.amazonaws.com/tallaintweb-dev:cc171e9",
+      "environment": [],
+      "secrets": {}
+    }
+  },
+  "livekit-agent-develop:230": {
+    "livekit-agent-develop": {
+      "image": "747901701678.dkr.ecr.ap-south-1.amazonaws.com/talliant-interview-agent:de9d1439b85a7339881694d9880333d7541d3eef",
+      "environment": [
+        "AWS_REGION",
+        "ENABLE_SARVAM_AI_TTS",
+        "MAX_CONCURRENT_JOBS",
+        "SUPERTONIC_BACKEND_URL",
+        "KOKOROTTS_BACKEND_URL",
+        "LIVEKIT_URL",
+        "MAX_GRILLS",
+        "MAX_SUBQUESTIONS",
+        "LIVEKIT_URL_HTTP",
+        "KOKORO_VOICE",
+        "NUM_MAIN_QUESTIONS",
+        "NUM_CODING_PROBLEMS",
+        "BUCKET_NAME"
+      ],
+      "secrets": {
+        "APPSYNC_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:APPSYNC_API_KEY::",
+        "APPSYNC_EVENT_PUBLISH_ENDPOINT": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:APPSYNC_EVENT_PUBLISH_ENDPOINT::",
+        "ASSEMBLYAI_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:ASSEMBLYAI_API_KEY::",
+        "ASSEMBLYAI_API_KEY_1": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:ASSEMBLYAI_API_KEY_1::",
+        "ASSEMBLYAI_API_KEY_2": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:ASSEMBLYAI_API_KEY_2::",
+        "ASSEMBLYAI_API_KEY_3": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:ASSEMBLYAI_API_KEY_3::",
+        "ASSEMBLYAI_API_KEY_4": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:ASSEMBLYAI_API_KEY_4::",
+        "ASSEMBLYAI_KEY_COUNT": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:ASSEMBLYAI_KEY_COUNT::",
+        "AWS_ACCESS_KEY_ID": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AWS_ACCESS_KEY_ID::",
+        "AWS_SECRET_ACCESS_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AWS_SECRET_ACCESS_KEY::",
+        "AZURE_LLM_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_LLM_API_KEY::",
+        "AZURE_OPENAI_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_API_KEY::",
+        "AZURE_OPENAI_API_VERSION": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_API_VERSION::",
+        "AZURE_OPENAI_BACKUP2_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_BACKUP2_API_KEY::",
+        "AZURE_OPENAI_BACKUP2_API_VERSION": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_BACKUP2_API_VERSION::",
+        "AZURE_OPENAI_BACKUP2_DEPLOYMENT": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_BACKUP2_DEPLOYMENT::",
+        "AZURE_OPENAI_BACKUP2_ENDPOINT": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_BACKUP2_ENDPOINT::",
+        "AZURE_OPENAI_BACKUP2_LABEL": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_BACKUP2_LABEL::",
+        "AZURE_OPENAI_BACKUP3_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_BACKUP3_API_KEY::",
+        "AZURE_OPENAI_BACKUP3_API_VERSION": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_BACKUP3_API_VERSION::",
+        "AZURE_OPENAI_BACKUP3_DEPLOYMENT": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_BACKUP3_DEPLOYMENT::",
+        "AZURE_OPENAI_BACKUP3_ENDPOINT": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_BACKUP3_ENDPOINT::",
+        "AZURE_OPENAI_BACKUP3_LABEL": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_BACKUP3_LABEL::",
+        "AZURE_OPENAI_CHAT_ENDPOINT": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_CHAT_ENDPOINT::",
+        "AZURE_OPENAI_DEPLOYMENT_NAME": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_DEPLOYMENT_NAME::",
+        "AZURE_OPENAI_PRIMARY_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_PRIMARY_API_KEY::",
+        "AZURE_OPENAI_PRIMARY_API_VERSION": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_PRIMARY_API_VERSION::",
+        "AZURE_OPENAI_PRIMARY_DEPLOYMENT": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_PRIMARY_DEPLOYMENT::",
+        "AZURE_OPENAI_PRIMARY_ENDPOINT": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_PRIMARY_ENDPOINT::",
+        "AZURE_OPENAI_PRIMARY_LABEL": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_PRIMARY_LABEL::",
+        "AZURE_OPENAI_SECONDARY_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_SECONDARY_API_KEY::",
+        "AZURE_OPENAI_SECONDARY_API_VERSION": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_SECONDARY_API_VERSION::",
+        "AZURE_OPENAI_SECONDARY_DEPLOYMENT": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_SECONDARY_DEPLOYMENT::",
+        "AZURE_OPENAI_SECONDARY_ENDPOINT": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_SECONDARY_ENDPOINT::",
+        "AZURE_OPENAI_SECONDARY_LABEL": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:AZURE_OPENAI_SECONDARY_LABEL::",
+        "DEEPGRAM_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:DEEPGRAM_API_KEY::",
+        "DEEPGRAM_API_KEY_1": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:DEEPGRAM_API_KEY_1::",
+        "DEEPGRAM_API_KEY_2": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:DEEPGRAM_API_KEY_2::",
+        "DEEPGRAM_API_KEY_3": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:DEEPGRAM_API_KEY_3::",
+        "DEEPGRAM_API_KEY_4": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:DEEPGRAM_API_KEY_4::",
+        "DEEPGRAM_KEY_COUNT": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:DEEPGRAM_KEY_COUNT::",
+        "ENCRYPTION_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:ENCRYPTION_KEY::",
+        "GOOGLE_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:GOOGLE_API_KEY::",
+        "GOOGLE_APPLICATION_CREDENTIALS": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:GOOGLE_APPLICATION_CREDENTIALS::",
+        "LIVEKIT_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:LIVEKIT_API_KEY::",
+        "LIVEKIT_API_SECRET": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:LIVEKIT_API_SECRET::",
+        "LLM_ROLES": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:LLM_ROLES::",
+        "SARVAMAI_TTS_API_KEY_1": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:SARVAMAI_TTS_API_KEY_1::",
+        "SARVAMAI_TTS_FALLBACK_COUNT": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:SARVAMAI_TTS_FALLBACK_COUNT::",
+        "SARVAM_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:SARVAM_API_KEY::",
+        "TALLIANT_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:TALLIANT_API_KEY::",
+        "TALLIANT_MONGO_URI": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/livekit-agent-93R0Gy:TALLIANT_MONGO_URI::"
+      }
+    }
+  },
+  "livekit-ui-develop:54": {
+    "livekit-ui-develop": {
+      "image": "747901701678.dkr.ecr.ap-south-1.amazonaws.com/talliant-livekit-interview-ui:c7c6b4d",
+      "environment": [
+        "VITE_SHARABLE_LINK",
+        "VITE_API_BASE_URL",
+        "VITE_TOKEN_SERVER_URL",
+        "VITE_SESSION_TIMEOUT_MINUTES"
+      ],
+      "secrets": {
+        "VITE_API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/ui-pKafJT:VITE_API_KEY::"
+      }
+    }
+  },
+  "talliant-interview-recorder-egress-develop:52": {
+    "talliant-interview-recorder-egress": {
+      "image": "747901701678.dkr.ecr.ap-south-1.amazonaws.com/talliant-interview-recording-egress:c2bac5d13c6d",
+      "environment": [
+        "EGRESS_CONFIG_FILE",
+        "REDIS_ADDRESS",
+        "CPU_CORES",
+        "WS_URL"
+      ],
+      "secrets": {
+        "API_KEY": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/recorder-GRkLMl:API_KEY::",
+        "API_SECRET": "arn:aws:secretsmanager:ap-south-1:747901701678:secret:talliant/dev/recorder-GRkLMl:API_SECRET::"
+      }
+    }
+  },
+  "talliant-kokoro-tts-dev:36": {
+    "talliant-kokoro-tts-dev": {
+      "image": "747901701678.dkr.ecr.ap-south-1.amazonaws.com/talliant/kokoro-tts-dev:dev-e21ddc2",
+      "environment": [
+        "KOKORO_MAX_CONCURRENT",
+        "KOKORO_VOICE"
+      ],
+      "secrets": {}
+    }
+  }
+}

@@ -1,0 +1,77 @@
+# environments/dev/ap-south-1
+# Keep sensitive values outside this file. Replace bracketed guidance before enabling a field.
+adoption_approved = false
+
+# Buildspec path or approved inline definition by CodeBuild project. Use null only for a confirmed project default.
+# codebuild_buildspec = {
+#   "talliant-dev-TTS-build" = <buildspec path, approved content or confirmed null>
+#   "talliant-dev-agent-build" = <buildspec path, approved content or confirmed null>
+#   "talliant-dev-egress-build" = <buildspec path, approved content or confirmed null>
+#   "talliant-dev-interview-ui-build" = <buildspec path, approved content or confirmed null>
+#   "talliant-dev-web" = <buildspec path, approved content or confirmed null>
+# }
+
+# Complete ECS container definitions as JSON array strings by family:revision. Required bindings are listed in containers/expected.json.
+# ecs_container_definitions = {
+#   "Talliantweb-dev-task:48" = <container definitions JSON string>
+#   "livekit-agent-develop:230" = <container definitions JSON string>
+#   "livekit-ui-develop:54" = <container definitions JSON string>
+#   "talliant-interview-recorder-egress-develop:52" = <container definitions JSON string>
+#   "talliant-kokoro-tts-dev:36" = <container definitions JSON string>
+# }
+
+# Local deployment ZIP paths by function name. Each archive must match its recorded SHA-256 digest.
+# lambda_artifacts = {
+#   "dev-auto-scale-in" = <local ZIP path>
+#   "dev-interview-capacity-scaler" = <local ZIP path>
+#   "start-stop-DEV-services" = <local ZIP path>
+# }
+
+# Lambda environment settings by function and variable name. Supply through secure configuration.
+# lambda_environment = {
+#   "dev-auto-scale-in" = {
+#     "KOKORO_SERVICE" = <string>
+#     "CLUSTER_NAME" = <string>
+#     "RECORDER_WARM_STANDBY" = <string>
+#     "AGENT_WARM_STANDBY" = <string>
+#     "KOKORO_MIN_TASKS" = <string>
+#     "AGENT_MIN_TASKS" = <string>
+#     "RECORDER_SERVICE" = <string>
+#     "AGENT_SERVICE" = <string>
+#     "AWS_CLUSTER_REGION" = <string>
+#     "KOKORO_WARM_STANDBY" = <string>
+#     "RECORDER_MIN_TASKS" = <string>
+#   }
+#   "dev-interview-capacity-scaler" = {
+#     "KOKORO_SERVICE" = <string>
+#     "SERVICE_NAME" = <string>
+#     "MAX_TASKS" = <string>
+#     "API_URL" = <string>
+#     "CLUSTER_NAME" = <string>
+#     "INTERVIEWS_PER_TASK" = <string>
+#     "SECRET_NAME" = <string>
+#     "RECORDER_SERVICE" = <string>
+#     "AGENT_SERVICE" = <string>
+#     "LOOKAHEAD_MINUTES" = <string>
+#     "MIN_TASKS" = <string>
+#   }
+# }
+
+# Additional action settings by pipeline/stage/action and field name. Existing settings take precedence.
+# pipeline_action_configuration = {
+#   "talliant-web-dev-pipeline/Build/Build" = {
+#     "ServiceRoleArnOverride" = <string>
+#   }
+#   "talliant-web-dev-pipeline/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+# }
+
+# Environment settings by task family:revision and variable name. Supply through secure configuration.
+# ecs_environment = {
+#   "livekit-server-develop:20" = {
+#     "LIVEKIT_REDIS_ADDRESS" = <string>
+#   }
+# }

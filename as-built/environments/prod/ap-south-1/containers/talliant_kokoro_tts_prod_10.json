@@ -1,0 +1,44 @@
+[
+  {
+    "name": "speechtotext-service",
+    "image": "747901701678.dkr.ecr.ap-south-1.amazonaws.com/talliant/kokoro-tts-prod:prod-d497432",
+    "cpu": 0,
+    "portMappings": [
+      {
+        "containerPort": 8005,
+        "hostPort": 8005,
+        "protocol": "tcp",
+        "name": "8005",
+        "appProtocol": "http"
+      }
+    ],
+    "essential": true,
+    "environmentFiles": [],
+    "mountPoints": [
+      {
+        "sourceVolume": "models-efs",
+        "containerPath": "/app/models",
+        "readOnly": false
+      },
+      {
+        "sourceVolume": "supertonic-models-efs",
+        "containerPath": "/supertonic_models",
+        "readOnly": true
+      }
+    ],
+    "volumesFrom": [],
+    "stopTimeout": 120,
+    "ulimits": [],
+    "logConfiguration": {
+      "logDriver": "awslogs",
+      "options": {
+        "awslogs-group": "/ecs/talliant-kokoro-tts-prod",
+        "awslogs-create-group": "true",
+        "awslogs-region": "ap-south-1",
+        "awslogs-stream-prefix": "ecs"
+      },
+      "secretOptions": []
+    },
+    "systemControls": []
+  }
+]

@@ -1,0 +1,23 @@
+# shared/ap-south-1/platform
+# Keep sensitive values outside this file. Replace bracketed guidance before enabling a field.
+adoption_approved = false
+
+# Buildspec path or approved inline definition by CodeBuild project. Use null only for a confirmed project default.
+# codebuild_buildspec = {
+#   "Talliantwebsite-api" = <buildspec path, approved content or confirmed null>
+# }
+
+# Complete ECS container definitions as JSON array strings by family:revision. Required bindings are listed in containers/expected.json.
+# ecs_container_definitions = {
+#   "Talliantweb-api-task:1" = <container definitions JSON string>
+#   "redis-chatbot-task:4" = <container definitions JSON string>
+# }
+
+# Additional action settings by pipeline/stage/action and field name. Existing settings take precedence.
+# pipeline_action_configuration = {
+#   "Talliantapi-web-pipeline/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+# }

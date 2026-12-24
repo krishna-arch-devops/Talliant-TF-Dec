@@ -1,0 +1,16 @@
+[
+  "environments/dev/ap-south-1",
+  "environments/dev/us-east-1",
+  "environments/prod/ap-south-1",
+  "environments/prod/us-east-1",
+  "environments/qa/ap-south-1",
+  "environments/qa/us-east-1",
+  "shared/ap-south-1/ecr",
+  "shared/ap-south-1/network",
+  "shared/ap-south-1/platform",
+  "shared/global/dns-edge",
+  "shared/global/identity",
+  "shared/us-east-1/ecr",
+  "shared/us-east-1/network",
+  "shared/us-east-1/platform"
+]

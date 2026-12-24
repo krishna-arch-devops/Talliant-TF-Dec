@@ -1,0 +1,59 @@
+# environments/qa/ap-south-1
+# Keep sensitive values outside this file. Replace bracketed guidance before enabling a field.
+adoption_approved = false
+
+# Build environment settings by project and variable name. Inject credential bindings through the approved secure channel.
+# codebuild_environment_values = {
+#   "talliant-qa-agent-build" = {
+#     "ENCRYPTION_KEY" = <string>
+#   }
+# }
+
+# Buildspec path or approved inline definition by CodeBuild project. Use null only for a confirmed project default.
+# codebuild_buildspec = {
+#   "talliant-qa-TTS-build" = <buildspec path, approved content or confirmed null>
+#   "talliant-qa-agent-build" = <buildspec path, approved content or confirmed null>
+#   "talliant-qa-egress-build" = <buildspec path, approved content or confirmed null>
+#   "talliant-qa-interview-ui-build" = <buildspec path, approved content or confirmed null>
+# }
+
+# Complete ECS container definitions as JSON array strings by family:revision. Required bindings are listed in containers/expected.json.
+# ecs_container_definitions = {
+#   "talliant-qa-interview-ui:33" = <container definitions JSON string>
+#   "talliant-qa-livekit-agent-task:86" = <container definitions JSON string>
+# }
+
+# Local deployment ZIP paths by function name. Each archive must match its recorded SHA-256 digest.
+# lambda_artifacts = {
+#   "start-stop-QA-services" = <local ZIP path>
+# }
+
+# Additional action settings by pipeline/stage/action and field name. Existing settings take precedence.
+# pipeline_action_configuration = {
+#   "talliant-qa-interview-agent-pipeline/Approval-Gate/Manual-Approval" = {
+#     "CustomData" = <string>
+#   }
+#   "talliant-qa-interview-agent-pipeline/Source/Source" = {
+#     "DetectChanges" = <string>
+#     "FullRepositoryId" = <string>
+#     "OutputArtifactFormat" = <string>
+#   }
+# }
+
+# Environment settings by task family:revision and variable name. Supply through secure configuration.
+# ecs_environment = {
+#   "talliant-kokoro-tts-qa-service:8" = {
+#     "KOKORO_MAX_CONCURRENT" = <string>
+#     "KOKORO_VOICE" = <string>
+#   }
+#   "talliant-qa-interview-recorder-egress:19" = {
+#     "EGRESS_CONFIG_FILE" = <string>
+#     "REDIS_ADDRESS" = <string>
+#     "WS_URL" = <string>
+#   }
+#   "talliant-qa-livekit-server-task:12" = {
+#     "LIVEKIT_KEYS" = <string>
+#     "LIVEKIT_REDIS_ADDRESS" = <string>
+#     "LIVEKIT_LOG_LEVEL" = <string>
+#   }
+# }

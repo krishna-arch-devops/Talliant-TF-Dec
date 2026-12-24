@@ -1,0 +1,74 @@
+[
+  {
+    "name": "livekit-server-PROD",
+    "image": "livekit/livekit-server:latest",
+    "cpu": 0,
+    "portMappings": [
+      {
+        "containerPort": 80,
+        "hostPort": 80,
+        "protocol": "tcp",
+        "name": "livekit-server-80-tcp-prod",
+        "appProtocol": "http"
+      },
+      {
+        "containerPort": 7880,
+        "hostPort": 7880,
+        "protocol": "tcp",
+        "name": "livekit-server-7880-tcp-prod"
+      },
+      {
+        "containerPort": 7881,
+        "hostPort": 7881,
+        "protocol": "tcp",
+        "name": "livekit-server-7881-tcp-prod"
+      },
+      {
+        "containerPort": 50000,
+        "hostPort": 50000,
+        "protocol": "udp"
+      },
+      {
+        "containerPort": 50001,
+        "hostPort": 50001,
+        "protocol": "udp"
+      },
+      {
+        "containerPort": 50002,
+        "hostPort": 50002,
+        "protocol": "udp"
+      },
+      {
+        "containerPort": 50003,
+        "hostPort": 50003,
+        "protocol": "udp"
+      },
+      {
+        "containerPort": 50004,
+        "hostPort": 50004,
+        "protocol": "udp"
+      },
+      {
+        "containerPort": 3478,
+        "hostPort": 3478,
+        "protocol": "udp"
+      }
+    ],
+    "essential": true,
+    "environmentFiles": [],
+    "mountPoints": [],
+    "volumesFrom": [],
+    "ulimits": [],
+    "logConfiguration": {
+      "logDriver": "awslogs",
+      "options": {
+        "awslogs-group": "/ecs/talliant-PROD-livekit-server-task",
+        "awslogs-create-group": "true",
+        "awslogs-region": "ap-south-1",
+        "awslogs-stream-prefix": "ecs"
+      },
+      "secretOptions": []
+    },
+    "systemControls": []
+  }
+]

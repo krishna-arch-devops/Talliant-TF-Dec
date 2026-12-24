@@ -149,7 +149,7 @@ locals {
       resource_id        = "service/talliantprod-ecs-cluster/talliant-frontend-prod-service"
       scalable_dimension = "ecs:service:DesiredCount"
       service_namespace  = "ecs"
-      role_arn           = "arn:aws:iam::747901701678:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
+      role_arn           = "arn:aws:iam::${local.aws_account_id}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
       suspended_state = [
         {
           dynamic_scaling_in_suspended  = false
@@ -164,7 +164,7 @@ locals {
       resource_id        = "service/talliantprod-ecs-cluster/talliant-email-task-prod-service-3xfccczb"
       scalable_dimension = "ecs:service:DesiredCount"
       service_namespace  = "ecs"
-      role_arn           = "arn:aws:iam::747901701678:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
+      role_arn           = "arn:aws:iam::${local.aws_account_id}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
       suspended_state = [
         {
           dynamic_scaling_in_suspended  = false
@@ -179,7 +179,7 @@ locals {
       resource_id        = "service/talliantprod-ecs-cluster/talliant-profile-task-prod-service"
       scalable_dimension = "ecs:service:DesiredCount"
       service_namespace  = "ecs"
-      role_arn           = "arn:aws:iam::747901701678:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
+      role_arn           = "arn:aws:iam::${local.aws_account_id}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
       suspended_state = [
         {
           dynamic_scaling_in_suspended  = false
@@ -194,7 +194,7 @@ locals {
       resource_id        = "service/talliantprod-ecs-cluster/talliant-interview-task-prod"
       scalable_dimension = "ecs:service:DesiredCount"
       service_namespace  = "ecs"
-      role_arn           = "arn:aws:iam::747901701678:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
+      role_arn           = "arn:aws:iam::${local.aws_account_id}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
       suspended_state = [
         {
           dynamic_scaling_in_suspended  = false
@@ -209,7 +209,7 @@ locals {
       resource_id        = "service/talliantprod-ecs-cluster/talliant-PROD-redis-service"
       scalable_dimension = "ecs:service:DesiredCount"
       service_namespace  = "ecs"
-      role_arn           = "arn:aws:iam::747901701678:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
+      role_arn           = "arn:aws:iam::${local.aws_account_id}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
       suspended_state = [
         {
           dynamic_scaling_in_suspended  = false
@@ -224,7 +224,7 @@ locals {
       resource_id        = "service/talliantprod-ecs-cluster/talliant-calling-task-prod-service"
       scalable_dimension = "ecs:service:DesiredCount"
       service_namespace  = "ecs"
-      role_arn           = "arn:aws:iam::747901701678:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
+      role_arn           = "arn:aws:iam::${local.aws_account_id}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
       suspended_state = [
         {
           dynamic_scaling_in_suspended  = false
@@ -239,7 +239,7 @@ locals {
       resource_id        = "service/talliantprod-ecs-cluster/talliant-candidate-portal-task-prod-service"
       scalable_dimension = "ecs:service:DesiredCount"
       service_namespace  = "ecs"
-      role_arn           = "arn:aws:iam::747901701678:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
+      role_arn           = "arn:aws:iam::${local.aws_account_id}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
       suspended_state = [
         {
           dynamic_scaling_in_suspended  = false

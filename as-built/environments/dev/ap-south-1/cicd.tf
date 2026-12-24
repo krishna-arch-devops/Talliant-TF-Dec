@@ -2,9 +2,9 @@ locals {
   codebuild_project = {
     "talliant_dev_tts_build" = {
       name           = "talliant-dev-TTS-build"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-dev-TTS-build-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-dev-TTS-build-service-role"
       source_version = "develop"
-      encryption_key = "arn:aws:kms:ap-south-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:ap-south-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -52,9 +52,9 @@ locals {
     }
     "talliant_dev_agent_build" = {
       name           = "talliant-dev-agent-build"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-dev-agent-build-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-dev-agent-build-service-role"
       source_version = "develop"
-      encryption_key = "arn:aws:kms:ap-south-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:ap-south-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -102,9 +102,9 @@ locals {
     }
     "talliant_dev_egress_build" = {
       name           = "talliant-dev-egress-build"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-dev-egress-build-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-dev-egress-build-service-role"
       source_version = "develop"
-      encryption_key = "arn:aws:kms:ap-south-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:ap-south-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -152,9 +152,9 @@ locals {
     }
     "talliant_dev_interview_ui_build" = {
       name           = "talliant-dev-interview-ui-build"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-dev-interview-ui-build-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-dev-interview-ui-build-service-role"
       source_version = "interview-module-dev"
-      encryption_key = "arn:aws:kms:ap-south-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:ap-south-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -202,9 +202,9 @@ locals {
     }
     "talliant_dev_web" = {
       name           = "talliant-dev-web"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/talliant-web-role-dev"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/talliant-web-role-dev"
       source_version = "registaration-popup"
-      encryption_key = "arn:aws:kms:ap-south-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:ap-south-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -255,7 +255,7 @@ locals {
   codepipeline = {
     "talliant_dev_tts_pipeline" = {
       name           = "talliant-dev-TTS-pipeline"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-dev-TTS-pipeline"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-dev-TTS-pipeline"
       pipeline_type  = "V2"
       execution_mode = "SUPERSEDED"
       artifact_store = [
@@ -282,7 +282,7 @@ locals {
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
               namespace        = "SourceVariables"
-              configuration    = { "BranchName" = "develop", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:747901701678:connection/51a10939-b460-4381-8959-ef9da5d4fb66", "DetectChanges" = "true", "FullRepositoryId" = "talliantspace/text_to_speech", "OutputArtifactFormat" = "CODE_ZIP" }
+              configuration    = { "BranchName" = "develop", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:${local.aws_account_id}:connection/51a10939-b460-4381-8959-ef9da5d4fb66", "DetectChanges" = "true", "FullRepositoryId" = "talliantspace/text_to_speech", "OutputArtifactFormat" = "CODE_ZIP" }
             },
           ]
         },
@@ -326,7 +326,7 @@ locals {
     }
     "talliant_dev_egress_pipeline" = {
       name           = "talliant-dev-egress-pipeline"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-dev-egress-pipel"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-dev-egress-pipel"
       pipeline_type  = "V2"
       execution_mode = "SUPERSEDED"
       artifact_store = [
@@ -353,7 +353,7 @@ locals {
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
               namespace        = "SourceVariables"
-              configuration    = { "BranchName" = "develop", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:747901701678:connection/007e23ec-96a2-4ff6-b765-15fe25e55dc9", "DetectChanges" = "true", "FullRepositoryId" = "talliantspace/interview_recorder_egress", "OutputArtifactFormat" = "CODE_ZIP" }
+              configuration    = { "BranchName" = "develop", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:${local.aws_account_id}:connection/007e23ec-96a2-4ff6-b765-15fe25e55dc9", "DetectChanges" = "true", "FullRepositoryId" = "talliantspace/interview_recorder_egress", "OutputArtifactFormat" = "CODE_ZIP" }
             },
           ]
         },
@@ -397,7 +397,7 @@ locals {
     }
     "talliant_dev_interview_agent_pipeline" = {
       name           = "talliant-dev-interview-agent-pipeline"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-dev-agent"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-dev-agent"
       pipeline_type  = "V2"
       execution_mode = "QUEUED"
       artifact_store = [
@@ -424,7 +424,7 @@ locals {
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
               namespace        = "SourceVariables"
-              configuration    = { "BranchName" = "develop", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:747901701678:connection/0c314c47-5d3b-44ea-8e38-c0e67af2f3fe", "DetectChanges" = "true", "FullRepositoryId" = "space-multimedia/talliant-ats-screening", "OutputArtifactFormat" = "CODE_ZIP" }
+              configuration    = { "BranchName" = "develop", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:${local.aws_account_id}:connection/0c314c47-5d3b-44ea-8e38-c0e67af2f3fe", "DetectChanges" = "true", "FullRepositoryId" = "space-multimedia/talliant-ats-screening", "OutputArtifactFormat" = "CODE_ZIP" }
             },
           ]
         },
@@ -468,7 +468,7 @@ locals {
     }
     "talliant_dev_interview_ui_pipeline" = {
       name           = "talliant-dev-interview-ui-pipeline"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-dev-interview-ui"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-dev-interview-ui"
       pipeline_type  = "V2"
       execution_mode = "SUPERSEDED"
       artifact_store = [
@@ -495,7 +495,7 @@ locals {
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
               namespace        = "SourceVariables"
-              configuration    = { "BranchName" = "interview-module-dev", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:747901701678:connection/0c314c47-5d3b-44ea-8e38-c0e67af2f3fe", "DetectChanges" = "true", "FullRepositoryId" = "space-multimedia/Hr_Automation", "OutputArtifactFormat" = "CODE_ZIP" }
+              configuration    = { "BranchName" = "interview-module-dev", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:${local.aws_account_id}:connection/0c314c47-5d3b-44ea-8e38-c0e67af2f3fe", "DetectChanges" = "true", "FullRepositoryId" = "space-multimedia/Hr_Automation", "OutputArtifactFormat" = "CODE_ZIP" }
             },
           ]
         },
@@ -539,7 +539,7 @@ locals {
     }
     "talliant_web_dev_pipeline" = {
       name           = "talliant-web-dev-pipeline"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-web-dev-pipeline"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-web-dev-pipeline"
       pipeline_type  = "V2"
       execution_mode = "QUEUED"
       artifact_store = [
@@ -562,7 +562,7 @@ locals {
               region           = "ap-south-1"
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
-              configuration    = merge(var.pipeline_action_configuration["talliant-web-dev-pipeline/Source/Source"], { "BranchName" = "registaration-popup", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:747901701678:connection/c3cb59f1-e700-4215-ae8a-2df986b08089" })
+              configuration    = merge(var.pipeline_action_configuration["talliant-web-dev-pipeline/Source/Source"], { "BranchName" = "registaration-popup", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:${local.aws_account_id}:connection/c3cb59f1-e700-4215-ae8a-2df986b08089" })
             },
           ]
         },

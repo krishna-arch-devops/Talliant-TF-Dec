@@ -41,7 +41,7 @@ locals {
       port              = 443
       protocol          = "HTTPS"
       ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-Res-2021-06"
-      certificate_arn   = "arn:aws:acm:us-east-1:747901701678:certificate/115baab9-d233-4292-907d-a3ff97e7ed2c"
+      certificate_arn   = "arn:aws:acm:us-east-1:${local.aws_account_id}:certificate/115baab9-d233-4292-907d-a3ff97e7ed2c"
       default_action = [
         {
           type = "forward"
@@ -72,7 +72,7 @@ locals {
             {
               target_group = [
                 {
-                  arn    = "arn:aws:elasticloadbalancing:us-east-1:747901701678:targetgroup/talliant-profile-tg/947847dda1ee0f95"
+                  arn    = "arn:aws:elasticloadbalancing:us-east-1:${local.aws_account_id}:targetgroup/talliant-profile-tg/947847dda1ee0f95"
                   weight = 1
                 },
               ]
@@ -107,7 +107,7 @@ locals {
             {
               target_group = [
                 {
-                  arn    = "arn:aws:elasticloadbalancing:us-east-1:747901701678:targetgroup/talliant-email-tg/db0496cbeba088eb"
+                  arn    = "arn:aws:elasticloadbalancing:us-east-1:${local.aws_account_id}:targetgroup/talliant-email-tg/db0496cbeba088eb"
                   weight = 1
                 },
               ]
@@ -142,7 +142,7 @@ locals {
             {
               target_group = [
                 {
-                  arn    = "arn:aws:elasticloadbalancing:us-east-1:747901701678:targetgroup/talliant-interview/4bc89a16ae4679bb"
+                  arn    = "arn:aws:elasticloadbalancing:us-east-1:${local.aws_account_id}:targetgroup/talliant-interview/4bc89a16ae4679bb"
                   weight = 1
                 },
               ]
@@ -177,7 +177,7 @@ locals {
             {
               target_group = [
                 {
-                  arn    = "arn:aws:elasticloadbalancing:us-east-1:747901701678:targetgroup/talliant-screening-tg/0776c6b01c54d8a4"
+                  arn    = "arn:aws:elasticloadbalancing:us-east-1:${local.aws_account_id}:targetgroup/talliant-screening-tg/0776c6b01c54d8a4"
                   weight = 1
                 },
               ]
@@ -212,7 +212,7 @@ locals {
             {
               target_group = [
                 {
-                  arn    = "arn:aws:elasticloadbalancing:us-east-1:747901701678:targetgroup/talliant-calling-tg/f455ecd36cf512aa"
+                  arn    = "arn:aws:elasticloadbalancing:us-east-1:${local.aws_account_id}:targetgroup/talliant-calling-tg/f455ecd36cf512aa"
                   weight = 1
                 },
               ]
@@ -247,7 +247,7 @@ locals {
             {
               target_group = [
                 {
-                  arn    = "arn:aws:elasticloadbalancing:us-east-1:747901701678:targetgroup/talliant-exotel-tg/7122dcd5343e5231"
+                  arn    = "arn:aws:elasticloadbalancing:us-east-1:${local.aws_account_id}:targetgroup/talliant-exotel-tg/7122dcd5343e5231"
                   weight = 1
                 },
               ]
@@ -282,7 +282,7 @@ locals {
             {
               target_group = [
                 {
-                  arn    = "arn:aws:elasticloadbalancing:us-east-1:747901701678:targetgroup/talliant-whatsapp-tg/8b5614fa497a1705"
+                  arn    = "arn:aws:elasticloadbalancing:us-east-1:${local.aws_account_id}:targetgroup/talliant-whatsapp-tg/8b5614fa497a1705"
                   weight = 1
                 },
               ]
@@ -317,7 +317,7 @@ locals {
             {
               target_group = [
                 {
-                  arn    = "arn:aws:elasticloadbalancing:us-east-1:747901701678:targetgroup/talliant-candidate-tg/1b0371f0addb1721"
+                  arn    = "arn:aws:elasticloadbalancing:us-east-1:${local.aws_account_id}:targetgroup/talliant-candidate-tg/1b0371f0addb1721"
                   weight = 1
                 },
               ]

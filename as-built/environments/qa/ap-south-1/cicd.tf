@@ -2,9 +2,9 @@ locals {
   codebuild_project = {
     "talliant_qa_tts_build" = {
       name           = "talliant-qa-TTS-build"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-qa-TTS-build-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-qa-TTS-build-service-role"
       source_version = "staging"
-      encryption_key = "arn:aws:kms:ap-south-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:ap-south-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -52,9 +52,9 @@ locals {
     }
     "talliant_qa_agent_build" = {
       name           = "talliant-qa-agent-build"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-qa-agent-build-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-qa-agent-build-service-role"
       source_version = "livekit-agent-interview-integration"
-      encryption_key = "arn:aws:kms:ap-south-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:ap-south-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -109,9 +109,9 @@ locals {
     }
     "talliant_qa_egress_build" = {
       name           = "talliant-qa-egress-build"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-qa-egress-build-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-qa-egress-build-service-role"
       source_version = "staging"
-      encryption_key = "arn:aws:kms:ap-south-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:ap-south-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -159,9 +159,9 @@ locals {
     }
     "talliant_qa_interview_ui_build" = {
       name           = "talliant-qa-interview-ui-build"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-qa-interview-ui-build-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-qa-interview-ui-build-service-role"
       source_version = "interview-module-qa"
-      encryption_key = "arn:aws:kms:ap-south-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:ap-south-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -212,7 +212,7 @@ locals {
   codepipeline = {
     "talliant_qa_tts_pipeline" = {
       name           = "talliant-qa-TTS-pipeline"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-qa-TTS-pipeline"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-qa-TTS-pipeline"
       pipeline_type  = "V2"
       execution_mode = "SUPERSEDED"
       artifact_store = [
@@ -239,7 +239,7 @@ locals {
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
               namespace        = "SourceVariables"
-              configuration    = { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:747901701678:connection/51a10939-b460-4381-8959-ef9da5d4fb66", "DetectChanges" = "true", "FullRepositoryId" = "talliantspace/text_to_speech", "OutputArtifactFormat" = "CODE_ZIP" }
+              configuration    = { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:${local.aws_account_id}:connection/51a10939-b460-4381-8959-ef9da5d4fb66", "DetectChanges" = "true", "FullRepositoryId" = "talliantspace/text_to_speech", "OutputArtifactFormat" = "CODE_ZIP" }
             },
           ]
         },
@@ -300,7 +300,7 @@ locals {
     }
     "talliant_qa_egress_pipeline" = {
       name           = "talliant-qa-egress-pipeline"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-qa-egress-pipeli"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-qa-egress-pipeli"
       pipeline_type  = "V2"
       execution_mode = "SUPERSEDED"
       artifact_store = [
@@ -327,7 +327,7 @@ locals {
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
               namespace        = "SourceVariables"
-              configuration    = { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:747901701678:connection/007e23ec-96a2-4ff6-b765-15fe25e55dc9", "DetectChanges" = "true", "FullRepositoryId" = "talliantspace/interview_recorder_egress", "OutputArtifactFormat" = "CODE_ZIP" }
+              configuration    = { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:${local.aws_account_id}:connection/007e23ec-96a2-4ff6-b765-15fe25e55dc9", "DetectChanges" = "true", "FullRepositoryId" = "talliantspace/interview_recorder_egress", "OutputArtifactFormat" = "CODE_ZIP" }
             },
           ]
         },
@@ -388,7 +388,7 @@ locals {
     }
     "talliant_qa_interview_agent_pipeline" = {
       name           = "talliant-qa-interview-agent-pipeline"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-qa-interview-aget"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-qa-interview-aget"
       pipeline_type  = "V2"
       execution_mode = "SUPERSEDED"
       artifact_store = [
@@ -411,7 +411,7 @@ locals {
               region           = "ap-south-1"
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
-              configuration    = merge(var.pipeline_action_configuration["talliant-qa-interview-agent-pipeline/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:747901701678:connection/4ab954ba-4a38-439d-b5aa-9ca36735d7ac" })
+              configuration    = merge(var.pipeline_action_configuration["talliant-qa-interview-agent-pipeline/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:${local.aws_account_id}:connection/4ab954ba-4a38-439d-b5aa-9ca36735d7ac" })
             },
           ]
         },
@@ -470,7 +470,7 @@ locals {
     }
     "talliant_qa_interview_ui_pipeline" = {
       name           = "talliant-qa-interview-ui-pipeline"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-qa-interview-ui"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-ap-south-1-talliant-qa-interview-ui"
       pipeline_type  = "V2"
       execution_mode = "SUPERSEDED"
       artifact_store = [
@@ -497,7 +497,7 @@ locals {
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
               namespace        = "SourceVariables"
-              configuration    = { "BranchName" = "interview-module", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:747901701678:connection/ea482f1f-0d47-4e57-ae4d-109057f13299", "DetectChanges" = "true", "FullRepositoryId" = "space-multimedia/Hr_Automation", "OutputArtifactFormat" = "CODE_ZIP" }
+              configuration    = { "BranchName" = "interview-module", "ConnectionArn" = "arn:aws:codeconnections:ap-south-1:${local.aws_account_id}:connection/ea482f1f-0d47-4e57-ae4d-109057f13299", "DetectChanges" = "true", "FullRepositoryId" = "space-multimedia/Hr_Automation", "OutputArtifactFormat" = "CODE_ZIP" }
             },
           ]
         },

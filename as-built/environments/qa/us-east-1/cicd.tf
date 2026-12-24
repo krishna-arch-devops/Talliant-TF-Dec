@@ -2,9 +2,9 @@ locals {
   codebuild_project = {
     "talliant_automation_qa" = {
       name           = "talliant-automation-qa"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-automation-qa-service-role-new"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-automation-qa-service-role-new"
       source_version = "qa"
-      encryption_key = "arn:aws:kms:us-east-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:us-east-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -75,9 +75,9 @@ locals {
     }
     "talliant_calling_qa" = {
       name           = "talliant-calling-qa"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-admin-dev-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-admin-dev-service-role"
       source_version = "staging"
-      encryption_key = "arn:aws:kms:us-east-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:us-east-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -137,9 +137,9 @@ locals {
     }
     "talliant_candidate_qa" = {
       name           = "talliant-candidate-qa"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-admin-dev-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-admin-dev-service-role"
       source_version = "candidate-qa"
-      encryption_key = "arn:aws:kms:us-east-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:us-east-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -209,9 +209,9 @@ locals {
     }
     "talliant_crons_qa" = {
       name           = "talliant-crons-qa"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-admin-dev-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-admin-dev-service-role"
       source_version = "staging"
-      encryption_key = "arn:aws:kms:us-east-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:us-east-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -271,9 +271,9 @@ locals {
     }
     "talliant_email_qa" = {
       name           = "talliant-email-qa"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-admin-dev-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-admin-dev-service-role"
       source_version = "staging"
-      encryption_key = "arn:aws:kms:us-east-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:us-east-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -333,9 +333,9 @@ locals {
     }
     "talliant_exotel_qa" = {
       name           = "talliant-exotel-qa"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-admin-dev-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-admin-dev-service-role"
       source_version = "qa"
-      encryption_key = "arn:aws:kms:us-east-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:us-east-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -405,9 +405,9 @@ locals {
     }
     "talliant_frontend_qa" = {
       name           = "talliant-frontend-qa"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-admin-dev-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-admin-dev-service-role"
       source_version = "qa"
-      encryption_key = "arn:aws:kms:us-east-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:us-east-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -477,9 +477,9 @@ locals {
     }
     "talliant_interview_qa" = {
       name           = "talliant-interview-qa"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-admin-dev-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-admin-dev-service-role"
       source_version = "staging"
-      encryption_key = "arn:aws:kms:us-east-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:us-east-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -539,9 +539,9 @@ locals {
     }
     "talliant_job_profile_qa" = {
       name           = "talliant-job-profile-qa"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-admin-dev-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-admin-dev-service-role"
       source_version = "staging"
-      encryption_key = "arn:aws:kms:us-east-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:us-east-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -611,9 +611,9 @@ locals {
     }
     "talliant_job_profile_test" = {
       name           = "talliant-job-profile-test"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-job-profile-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-job-profile-service-role"
       source_version = "space-prod-test"
-      encryption_key = "arn:aws:kms:us-east-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:us-east-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -683,9 +683,9 @@ locals {
     }
     "talliant_qa_proctoring_build" = {
       name           = "talliant-qa-proctoring-build"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-qa-proctoring-build-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-qa-proctoring-build-service-role"
       source_version = "qa"
-      encryption_key = "arn:aws:kms:us-east-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:us-east-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -733,9 +733,9 @@ locals {
     }
     "talliant_screening_qa" = {
       name           = "talliant-screening-qa"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-admin-dev-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-admin-dev-service-role"
       source_version = "staging"
-      encryption_key = "arn:aws:kms:us-east-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:us-east-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -795,9 +795,9 @@ locals {
     }
     "talliant_whatsapp_bot_qa" = {
       name           = "talliant-whatsapp-bot-qa"
-      service_role   = "arn:aws:iam::747901701678:role/service-role/codebuild-talliant-admin-dev-service-role"
+      service_role   = "arn:aws:iam::${local.aws_account_id}:role/service-role/codebuild-talliant-admin-dev-service-role"
       source_version = "qa"
-      encryption_key = "arn:aws:kms:us-east-1:747901701678:alias/aws/s3"
+      encryption_key = "arn:aws:kms:us-east-1:${local.aws_account_id}:alias/aws/s3"
       build_timeout  = 60
       queued_timeout = 480
       tags           = {}
@@ -870,7 +870,7 @@ locals {
   codepipeline = {
     "calling_qa" = {
       name           = "calling-qa"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
       pipeline_type  = "V2"
       execution_mode = "QUEUED"
       artifact_store = [
@@ -893,7 +893,7 @@ locals {
               region           = "us-east-1"
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
-              configuration    = merge(var.pipeline_action_configuration["calling-qa/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:747901701678:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
+              configuration    = merge(var.pipeline_action_configuration["calling-qa/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:${local.aws_account_id}:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
             },
           ]
         },
@@ -952,7 +952,7 @@ locals {
     }
     "candidate_qa" = {
       name           = "candidate-qa"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
       pipeline_type  = "V2"
       execution_mode = "QUEUED"
       artifact_store = [
@@ -975,7 +975,7 @@ locals {
               region           = "us-east-1"
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
-              configuration    = merge(var.pipeline_action_configuration["candidate-qa/Source/Source"], { "BranchName" = "candidate-qa", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:747901701678:connection/af4e6f28-da55-4065-90fb-14c9d37e26d5" })
+              configuration    = merge(var.pipeline_action_configuration["candidate-qa/Source/Source"], { "BranchName" = "candidate-qa", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:${local.aws_account_id}:connection/af4e6f28-da55-4065-90fb-14c9d37e26d5" })
             },
           ]
         },
@@ -1034,7 +1034,7 @@ locals {
     }
     "cron_qa" = {
       name           = "cron-qa"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
       pipeline_type  = "V2"
       execution_mode = "QUEUED"
       artifact_store = [
@@ -1057,7 +1057,7 @@ locals {
               region           = "us-east-1"
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
-              configuration    = merge(var.pipeline_action_configuration["cron-qa/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:747901701678:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
+              configuration    = merge(var.pipeline_action_configuration["cron-qa/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:${local.aws_account_id}:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
             },
           ]
         },
@@ -1116,7 +1116,7 @@ locals {
     }
     "email_qa" = {
       name           = "email-qa"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
       pipeline_type  = "V2"
       execution_mode = "QUEUED"
       artifact_store = [
@@ -1139,7 +1139,7 @@ locals {
               region           = "us-east-1"
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
-              configuration    = merge(var.pipeline_action_configuration["email-qa/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:747901701678:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
+              configuration    = merge(var.pipeline_action_configuration["email-qa/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:${local.aws_account_id}:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
             },
           ]
         },
@@ -1198,7 +1198,7 @@ locals {
     }
     "exotel_qa" = {
       name           = "exotel-qa"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
       pipeline_type  = "V2"
       execution_mode = "QUEUED"
       artifact_store = [
@@ -1221,7 +1221,7 @@ locals {
               region           = "us-east-1"
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
-              configuration    = merge(var.pipeline_action_configuration["exotel-qa/Source/Source"], { "BranchName" = "qa", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:747901701678:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
+              configuration    = merge(var.pipeline_action_configuration["exotel-qa/Source/Source"], { "BranchName" = "qa", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:${local.aws_account_id}:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
             },
           ]
         },
@@ -1280,7 +1280,7 @@ locals {
     }
     "frontend_qa" = {
       name           = "frontend-qa"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
       pipeline_type  = "V2"
       execution_mode = "QUEUED"
       artifact_store = [
@@ -1303,7 +1303,7 @@ locals {
               region           = "us-east-1"
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
-              configuration    = merge(var.pipeline_action_configuration["frontend-qa/Source/Source"], { "BranchName" = "qa", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:747901701678:connection/af4e6f28-da55-4065-90fb-14c9d37e26d5" })
+              configuration    = merge(var.pipeline_action_configuration["frontend-qa/Source/Source"], { "BranchName" = "qa", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:${local.aws_account_id}:connection/af4e6f28-da55-4065-90fb-14c9d37e26d5" })
             },
           ]
         },
@@ -1362,7 +1362,7 @@ locals {
     }
     "interview_qa" = {
       name           = "interview-qa"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
       pipeline_type  = "V2"
       execution_mode = "QUEUED"
       artifact_store = [
@@ -1385,7 +1385,7 @@ locals {
               region           = "us-east-1"
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
-              configuration    = merge(var.pipeline_action_configuration["interview-qa/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:747901701678:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
+              configuration    = merge(var.pipeline_action_configuration["interview-qa/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:${local.aws_account_id}:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
             },
           ]
         },
@@ -1444,7 +1444,7 @@ locals {
     }
     "profile_qa" = {
       name           = "profile-qa"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
       pipeline_type  = "V2"
       execution_mode = "QUEUED"
       artifact_store = [
@@ -1467,7 +1467,7 @@ locals {
               region           = "us-east-1"
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
-              configuration    = merge(var.pipeline_action_configuration["profile-qa/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:747901701678:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
+              configuration    = merge(var.pipeline_action_configuration["profile-qa/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:${local.aws_account_id}:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
             },
           ]
         },
@@ -1526,7 +1526,7 @@ locals {
     }
     "screening_qa" = {
       name           = "screening-qa"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
       pipeline_type  = "V2"
       execution_mode = "QUEUED"
       artifact_store = [
@@ -1549,7 +1549,7 @@ locals {
               region           = "us-east-1"
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
-              configuration    = merge(var.pipeline_action_configuration["screening-qa/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:747901701678:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
+              configuration    = merge(var.pipeline_action_configuration["screening-qa/Source/Source"], { "BranchName" = "staging", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:${local.aws_account_id}:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
             },
           ]
         },
@@ -1608,7 +1608,7 @@ locals {
     }
     "talliant_qa_proctoring_pipeline" = {
       name           = "talliant-qa-proctoring-pipeline"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-us-east-1-talliant-qa-proctoring-pip"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-us-east-1-talliant-qa-proctoring-pip"
       pipeline_type  = "V2"
       execution_mode = "SUPERSEDED"
       artifact_store = [
@@ -1631,7 +1631,7 @@ locals {
               region           = "us-east-1"
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
-              configuration    = merge(var.pipeline_action_configuration["talliant-qa-proctoring-pipeline/Source/Source"], { "BranchName" = "qa", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:747901701678:connection/da649bbe-6c0f-4a20-9d7d-70434559b6d2" })
+              configuration    = merge(var.pipeline_action_configuration["talliant-qa-proctoring-pipeline/Source/Source"], { "BranchName" = "qa", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:${local.aws_account_id}:connection/da649bbe-6c0f-4a20-9d7d-70434559b6d2" })
             },
           ]
         },
@@ -1690,7 +1690,7 @@ locals {
     }
     "whatsapp_qa" = {
       name           = "whatsapp-qa"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/AWSCodePipelineServiceRole-us-east-1-profile-qa"
       pipeline_type  = "V2"
       execution_mode = "QUEUED"
       artifact_store = [
@@ -1713,7 +1713,7 @@ locals {
               region           = "us-east-1"
               input_artifacts  = []
               output_artifacts = ["SourceArtifact"]
-              configuration    = merge(var.pipeline_action_configuration["whatsapp-qa/Source/Source"], { "BranchName" = "qa", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:747901701678:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
+              configuration    = merge(var.pipeline_action_configuration["whatsapp-qa/Source/Source"], { "BranchName" = "qa", "ConnectionArn" = "arn:aws:codeconnections:us-east-1:${local.aws_account_id}:connection/9dddd70d-a22a-4a35-a56d-26721836de8c" })
             },
           ]
         },

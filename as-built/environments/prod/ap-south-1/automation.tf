@@ -2,7 +2,7 @@ locals {
   lambda_function = {
     "prod_auto_scale_out" = {
       function_name    = "PROD-auto-scale-OUT"
-      role             = "arn:aws:iam::747901701678:role/service-role/PROD-auto-scale-OUT-role-4sk9w3je"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/service-role/PROD-auto-scale-OUT-role-4sk9w3je"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["environments/prod/ap-south-1"]["prod_auto_scale_out"]
       timeout          = 30
@@ -35,7 +35,7 @@ locals {
     }
     "prod_auto_scale_in" = {
       function_name    = "PROD-auto-scale-in"
-      role             = "arn:aws:iam::747901701678:role/PROD-auto-scale-in-role-69axkl9f"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/PROD-auto-scale-in-role-69axkl9f"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["environments/prod/ap-south-1"]["prod_auto_scale_in"]
       timeout          = 60
@@ -85,7 +85,7 @@ locals {
       target = [
         {
           function_key = "prod_auto_scale_out"
-          role_arn     = "arn:aws:iam::747901701678:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_878d814090"
+          role_arn     = "arn:aws:iam::${local.aws_account_id}:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_878d814090"
           input        = "{}"
           retry_policy = [
             {
@@ -112,7 +112,7 @@ locals {
       target = [
         {
           function_key = "prod_auto_scale_in"
-          role_arn     = "arn:aws:iam::747901701678:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_097939aab0"
+          role_arn     = "arn:aws:iam::${local.aws_account_id}:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_097939aab0"
           input        = "{}"
           retry_policy = [
             {

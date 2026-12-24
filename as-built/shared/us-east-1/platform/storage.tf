@@ -124,7 +124,7 @@ locals {
       lambda_function = [
         {
           id                  = "2d02f2ef-b673-4279-8c37-366e19564c5e"
-          lambda_function_arn = "arn:aws:lambda:us-east-1:747901701678:function:Talliant-process-resume-upload-by-hr-dev"
+          lambda_function_arn = "arn:aws:lambda:us-east-1:${local.aws_account_id}:function:Talliant-process-resume-upload-by-hr-dev"
           events              = ["s3:ObjectCreated:*"]
         },
       ]

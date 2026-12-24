@@ -21,7 +21,7 @@ locals {
     "talliant_prod_proctoring_service" = {
       name                               = "talliant-PROD-proctoring-service"
       cluster_key                        = "talliantprod_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:us-east-1:747901701678:task-definition/talliant-PROD-proctoring:8"
+      task_definition                    = "arn:aws:ecs:us-east-1:${local.aws_account_id}:task-definition/talliant-PROD-proctoring:8"
       desired_count                      = 1
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.current
@@ -55,7 +55,7 @@ locals {
     "talliant_prod_redis_service" = {
       name                               = "talliant-PROD-redis-service"
       cluster_key                        = "talliantprod_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:us-east-1:747901701678:task-definition/talliant-PROD-redis:2"
+      task_definition                    = "arn:aws:ecs:us-east-1:${local.aws_account_id}:task-definition/talliant-PROD-redis:2"
       desired_count                      = 1
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.current
@@ -89,7 +89,7 @@ locals {
       service_connect_configuration = [
         {
           enabled   = true
-          namespace = "arn:aws:servicediscovery:us-east-1:747901701678:namespace/ns-q4gf424ci2zqewhq"
+          namespace = "arn:aws:servicediscovery:us-east-1:${local.aws_account_id}:namespace/ns-q4gf424ci2zqewhq"
           log_configuration = [
             {
               log_driver = "awslogs"
@@ -114,7 +114,7 @@ locals {
     "talliant_calling_task_prod_service" = {
       name                               = "talliant-calling-task-prod-service"
       cluster_key                        = "talliantprod_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:us-east-1:747901701678:task-definition/talliant-calling-task-prod:54"
+      task_definition                    = "arn:aws:ecs:us-east-1:${local.aws_account_id}:task-definition/talliant-calling-task-prod:54"
       desired_count                      = 1
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.pinned
@@ -155,7 +155,7 @@ locals {
     "talliant_candidate_portal_task_prod_service" = {
       name                               = "talliant-candidate-portal-task-prod-service"
       cluster_key                        = "talliantprod_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:us-east-1:747901701678:task-definition/talliant-candidate-portal-task-prod:26"
+      task_definition                    = "arn:aws:ecs:us-east-1:${local.aws_account_id}:task-definition/talliant-candidate-portal-task-prod:26"
       desired_count                      = 1
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.current
@@ -196,7 +196,7 @@ locals {
     "talliant_crons_task_prod_service" = {
       name                               = "talliant-crons-task-prod-service"
       cluster_key                        = "talliantprod_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:us-east-1:747901701678:task-definition/talliant-crons-task-prod:51"
+      task_definition                    = "arn:aws:ecs:us-east-1:${local.aws_account_id}:task-definition/talliant-crons-task-prod:51"
       desired_count                      = 1
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.pinned
@@ -230,7 +230,7 @@ locals {
     "talliant_email_task_prod_service_3xfccczb" = {
       name                               = "talliant-email-task-prod-service-3xfccczb"
       cluster_key                        = "talliantprod_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:us-east-1:747901701678:task-definition/talliant-email-task-prod:58"
+      task_definition                    = "arn:aws:ecs:us-east-1:${local.aws_account_id}:task-definition/talliant-email-task-prod:58"
       desired_count                      = 1
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.current
@@ -271,7 +271,7 @@ locals {
     "talliant_frontend_prod_service" = {
       name                               = "talliant-frontend-prod-service"
       cluster_key                        = "talliantprod_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:us-east-1:747901701678:task-definition/talliant-hr-task-prod:36"
+      task_definition                    = "arn:aws:ecs:us-east-1:${local.aws_account_id}:task-definition/talliant-hr-task-prod:36"
       desired_count                      = 1
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.pinned
@@ -312,7 +312,7 @@ locals {
     "talliant_interview_task_prod" = {
       name                               = "talliant-interview-task-prod"
       cluster_key                        = "talliantprod_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:us-east-1:747901701678:task-definition/talliant-interview-task-prod:38"
+      task_definition                    = "arn:aws:ecs:us-east-1:${local.aws_account_id}:task-definition/talliant-interview-task-prod:38"
       desired_count                      = 1
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.pinned
@@ -353,7 +353,7 @@ locals {
     "talliant_profile_task_prod_service" = {
       name                               = "talliant-profile-task-prod-service"
       cluster_key                        = "talliantprod_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:us-east-1:747901701678:task-definition/talliant-profile-task-prod:90"
+      task_definition                    = "arn:aws:ecs:us-east-1:${local.aws_account_id}:task-definition/talliant-profile-task-prod:90"
       desired_count                      = 1
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.pinned
@@ -393,7 +393,7 @@ locals {
       service_connect_configuration = [
         {
           enabled   = true
-          namespace = "arn:aws:servicediscovery:us-east-1:747901701678:namespace/ns-q4gf424ci2zqewhq"
+          namespace = "arn:aws:servicediscovery:us-east-1:${local.aws_account_id}:namespace/ns-q4gf424ci2zqewhq"
           log_configuration = [
             {
               log_driver = "awslogs"
@@ -411,8 +411,8 @@ locals {
       cpu                      = "2048"
       memory                   = "4096"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-PROD-proctoring:8"]
       expected_containers      = local.expected_containers["talliant-PROD-proctoring:8"]
@@ -429,8 +429,8 @@ locals {
       cpu                      = "512"
       memory                   = "1024"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = file("${path.module}/containers/talliant_prod_redis_2.json")
       tags                     = {}
@@ -446,8 +446,8 @@ locals {
       cpu                      = "1024"
       memory                   = "3072"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-exec-role"
-      task_role_arn            = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-role"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-exec-role"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-role"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-calling-task-prod:54"]
       expected_containers      = local.expected_containers["talliant-calling-task-prod:54"]
@@ -463,8 +463,8 @@ locals {
       cpu                      = "512"
       memory                   = "1024"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-exec-role"
-      task_role_arn            = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-role"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-exec-role"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-role"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-candidate-portal-task-prod:26"]
       expected_containers      = local.expected_containers["talliant-candidate-portal-task-prod:26"]
@@ -475,8 +475,8 @@ locals {
       cpu                      = "2048"
       memory                   = "4096"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-exec-role"
-      task_role_arn            = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-role"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-exec-role"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-role"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-crons-task-prod:51"]
       expected_containers      = local.expected_containers["talliant-crons-task-prod:51"]
@@ -487,8 +487,8 @@ locals {
       cpu                      = "1024"
       memory                   = "2048"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-exec-role"
-      task_role_arn            = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-role"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-exec-role"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-role"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-email-task-prod:58"]
       expected_containers      = local.expected_containers["talliant-email-task-prod:58"]
@@ -504,8 +504,8 @@ locals {
       cpu                      = "2048"
       memory                   = "4096"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-exec-role"
-      task_role_arn            = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-role"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-exec-role"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-role"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-hr-task-prod:36"]
       expected_containers      = local.expected_containers["talliant-hr-task-prod:36"]
@@ -521,8 +521,8 @@ locals {
       cpu                      = "1024"
       memory                   = "3072"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-exec-role"
-      task_role_arn            = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-role"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-exec-role"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-role"
       requires_compatibilities = ["FARGATE"]
       container_definitions = jsonencode([for container in jsondecode(file("${path.module}/containers/talliant_interview_task_prod_38.json")) : merge(container, {
         environment = [for name in local.ecs_environment_names["talliant-interview-task-prod:38"] : {
@@ -542,8 +542,8 @@ locals {
       cpu                      = "1024"
       memory                   = "3072"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-exec-role"
-      task_role_arn            = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-exec-role"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-exec-role"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-exec-role"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-profile-task-prod:90"]
       expected_containers      = local.expected_containers["talliant-profile-task-prod:90"]

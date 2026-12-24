@@ -87,7 +87,7 @@ locals {
     "talliant_model_efs" = {
       creation_token   = "console-fca0eb36-0c4e-4caf-90d3-2fa6a21566db"
       encrypted        = true
-      kms_key_id       = "arn:aws:kms:ap-south-1:747901701678:key/213b96a9-a60e-4354-b633-72c2c01a0c07"
+      kms_key_id       = "arn:aws:kms:ap-south-1:${local.aws_account_id}:key/213b96a9-a60e-4354-b633-72c2c01a0c07"
       performance_mode = "generalPurpose"
       throughput_mode  = "elastic"
       tags             = { "Name" = "talliant-model-efs", "env" = "qa-dev-prod" }
@@ -103,7 +103,7 @@ locals {
     "egress" = {
       creation_token   = "console-05d5ee29-8fe5-4b78-82a7-87d935149d12"
       encrypted        = true
-      kms_key_id       = "arn:aws:kms:ap-south-1:747901701678:key/213b96a9-a60e-4354-b633-72c2c01a0c07"
+      kms_key_id       = "arn:aws:kms:ap-south-1:${local.aws_account_id}:key/213b96a9-a60e-4354-b633-72c2c01a0c07"
       performance_mode = "generalPurpose"
       throughput_mode  = "elastic"
       tags             = { "Name" = "Egress-EFS" }

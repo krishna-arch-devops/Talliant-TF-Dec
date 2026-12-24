@@ -2,7 +2,7 @@ locals {
   lambda_function = {
     "talliant_process_resume_upload_by_hr_dev" = {
       function_name    = "Talliant-process-resume-upload-by-hr-dev"
-      role             = "arn:aws:iam::747901701678:role/service-role/Talliant-process-resume-upload-by-hr-dev-role-hh6bk805"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/service-role/Talliant-process-resume-upload-by-hr-dev-role-hh6bk805"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["environments/dev/us-east-1"]["talliant_process_resume_upload_by_hr_dev"]
       timeout          = 90
@@ -36,14 +36,14 @@ locals {
     }
     "dev_calling_cron" = {
       function_name    = "dev_calling_cron"
-      role             = "arn:aws:iam::747901701678:role/service-role/dev_calling_cron-role-xmbykxkn"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/service-role/dev_calling_cron-role-xmbykxkn"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["environments/dev/us-east-1"]["dev_calling_cron"]
       timeout          = 110
       memory_size      = 128
       architectures    = ["x86_64"]
       package_type     = "Zip"
-      layers           = ["arn:aws:lambda:us-east-1:747901701678:layer:calling_cron_layer:1"]
+      layers           = ["arn:aws:lambda:us-east-1:${local.aws_account_id}:layer:calling_cron_layer:1"]
       filename         = var.lambda_artifacts["dev_calling_cron"]
       source_code_hash = "iwyIEJ4JXsDlsg35Hroi887y821m6A5ht/wWDcpYoqo="
       tracing_config = [
@@ -70,7 +70,7 @@ locals {
     }
     "switch_talliant_interview_dev_taskdef" = {
       function_name    = "switch-talliant-interview-dev-taskdef"
-      role             = "arn:aws:iam::747901701678:role/service-role/switch-talliant-interview-dev-taskdef-role-espft80b"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/service-role/switch-talliant-interview-dev-taskdef-role-espft80b"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["environments/dev/us-east-1"]["switch_talliant_interview_dev_taskdef"]
       timeout          = 3
@@ -103,7 +103,7 @@ locals {
     }
     "talliant_firm_plan_usage_reset_dev" = {
       function_name    = "talliant-firm-plan-usage-reset-dev"
-      role             = "arn:aws:iam::747901701678:role/talliantfirmsplanusage"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/talliantfirmsplanusage"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["environments/dev/us-east-1"]["talliant_firm_plan_usage_reset_dev"]
       timeout          = 63
@@ -136,7 +136,7 @@ locals {
     }
     "talliant_firm_plan_usage_reset_scheduler_dev" = {
       function_name    = "talliant-firm-plan-usage-reset-scheduler-dev"
-      role             = "arn:aws:iam::747901701678:role/talliantfirmsplanusage"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/talliantfirmsplanusage"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["environments/dev/us-east-1"]["talliant_firm_plan_usage_reset_scheduler_dev"]
       timeout          = 63
@@ -185,7 +185,7 @@ locals {
       target = [
         {
           function_key = "talliant_firm_plan_usage_reset_scheduler_dev"
-          role_arn     = "arn:aws:iam::747901701678:role/talliant-frimrmplan-schduler"
+          role_arn     = "arn:aws:iam::${local.aws_account_id}:role/talliant-frimrmplan-schduler"
           input        = null
           retry_policy = [
             {
@@ -212,7 +212,7 @@ locals {
       target = [
         {
           function_key = "dev_calling_cron"
-          role_arn     = "arn:aws:iam::747901701678:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_f8dc9be5ad"
+          role_arn     = "arn:aws:iam::${local.aws_account_id}:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_f8dc9be5ad"
           input        = null
           retry_policy = [
             {
@@ -238,7 +238,7 @@ locals {
       target = [
         {
           function_key = "dev_calling_cron"
-          role_arn     = "arn:aws:iam::747901701678:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_f23410421e"
+          role_arn     = "arn:aws:iam::${local.aws_account_id}:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_f23410421e"
           input        = var.scheduler_target_inputs["dev_calling_cron_scheduler"]
           retry_policy = [
             {
@@ -263,8 +263,8 @@ locals {
       ]
       target = [
         {
-          arn      = "arn:aws:lambda:us-east-1:747901701678:function:manual_interview_lamda"
-          role_arn = "arn:aws:iam::747901701678:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_d8bb689622"
+          arn      = "arn:aws:lambda:us-east-1:${local.aws_account_id}:function:manual_interview_lamda"
+          role_arn = "arn:aws:iam::${local.aws_account_id}:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_d8bb689622"
           input    = null
           retry_policy = [
             {

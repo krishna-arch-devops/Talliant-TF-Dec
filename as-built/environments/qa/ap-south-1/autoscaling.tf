@@ -149,7 +149,7 @@ locals {
       resource_id        = "service/talliant-qa-ecs-cluster/talliant-qa-livekit-server"
       scalable_dimension = "ecs:service:DesiredCount"
       service_namespace  = "ecs"
-      role_arn           = "arn:aws:iam::747901701678:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
+      role_arn           = "arn:aws:iam::${local.aws_account_id}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
       suspended_state = [
         {
           dynamic_scaling_in_suspended  = false
@@ -164,7 +164,7 @@ locals {
       resource_id        = "service/talliant-qa-ecs-cluster/talliant-qa-livekit-agent-task-service"
       scalable_dimension = "ecs:service:DesiredCount"
       service_namespace  = "ecs"
-      role_arn           = "arn:aws:iam::747901701678:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
+      role_arn           = "arn:aws:iam::${local.aws_account_id}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
       suspended_state = [
         {
           dynamic_scaling_in_suspended  = false
@@ -179,7 +179,7 @@ locals {
       resource_id        = "service/talliant-qa-ecs-cluster/talliant-qa-interview-ui-svc"
       scalable_dimension = "ecs:service:DesiredCount"
       service_namespace  = "ecs"
-      role_arn           = "arn:aws:iam::747901701678:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
+      role_arn           = "arn:aws:iam::${local.aws_account_id}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
       suspended_state = [
         {
           dynamic_scaling_in_suspended  = false
@@ -194,7 +194,7 @@ locals {
       resource_id        = "service/talliant-qa-ecs-cluster/talliant-qa-redis-service"
       scalable_dimension = "ecs:service:DesiredCount"
       service_namespace  = "ecs"
-      role_arn           = "arn:aws:iam::747901701678:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
+      role_arn           = "arn:aws:iam::${local.aws_account_id}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
       suspended_state = [
         {
           dynamic_scaling_in_suspended  = false
@@ -209,7 +209,7 @@ locals {
       resource_id        = "service/talliant-qa-ecs-cluster/talliant-qa-interview-recorder-egress-service"
       scalable_dimension = "ecs:service:DesiredCount"
       service_namespace  = "ecs"
-      role_arn           = "arn:aws:iam::747901701678:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
+      role_arn           = "arn:aws:iam::${local.aws_account_id}:role/aws-service-role/ecs.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_ECSService"
       suspended_state = [
         {
           dynamic_scaling_in_suspended  = false

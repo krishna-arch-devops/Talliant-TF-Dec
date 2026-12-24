@@ -25,7 +25,7 @@ locals {
     "talliantweb_api_task_service" = {
       name                               = "Talliantweb-api-task-service"
       cluster_key                        = "talliantweb_cluster"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/Talliantweb-api-task:1"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/Talliantweb-api-task:1"
       desired_count                      = 1
       platform_version                   = local.platform_versions.fargate.current
       health_check_grace_period_seconds  = 0
@@ -72,7 +72,7 @@ locals {
     "redis_chatbot_task_service" = {
       name                               = "redis-chatbot-task-service"
       cluster_key                        = "talliantweb_cluster"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/redis-chatbot-task:4"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/redis-chatbot-task:4"
       desired_count                      = 1
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.current
@@ -105,7 +105,7 @@ locals {
       service_connect_configuration = [
         {
           enabled   = true
-          namespace = "arn:aws:servicediscovery:ap-south-1:747901701678:namespace/ns-zfyiypa6bvkabh6i"
+          namespace = "arn:aws:servicediscovery:ap-south-1:${local.aws_account_id}:namespace/ns-zfyiypa6bvkabh6i"
           log_configuration = [
             {
               log_driver = "awslogs"
@@ -135,8 +135,8 @@ locals {
       cpu                      = "512"
       memory                   = "1024"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["Talliantweb-api-task:1"]
       expected_containers      = local.expected_containers["Talliantweb-api-task:1"]
@@ -153,7 +153,7 @@ locals {
       cpu                      = "512"
       memory                   = "1024"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["redis-chatbot-task:4"]
       expected_containers      = local.expected_containers["redis-chatbot-task:4"]

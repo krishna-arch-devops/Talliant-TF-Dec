@@ -2,7 +2,7 @@ locals {
   lambda_function = {
     "talliant_process_resume_upload_by_hr_qa" = {
       function_name    = "Talliant-process-resume-upload-by-hr-qa"
-      role             = "arn:aws:iam::747901701678:role/service-role/Talliant-process-resume-upload-by-hr-prod-role-j9icfn09"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/service-role/Talliant-process-resume-upload-by-hr-prod-role-j9icfn09"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["environments/qa/us-east-1"]["talliant_process_resume_upload_by_hr_qa"]
       timeout          = 63
@@ -36,14 +36,14 @@ locals {
     }
     "qa_manual_interview" = {
       function_name    = "qa_manual_interview"
-      role             = "arn:aws:iam::747901701678:role/service-role/qa_manual_interview-role-m16u5xoo"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/service-role/qa_manual_interview-role-m16u5xoo"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["environments/qa/us-east-1"]["qa_manual_interview"]
       timeout          = 180
       memory_size      = 128
       architectures    = ["x86_64"]
       package_type     = "Zip"
-      layers           = ["arn:aws:lambda:us-east-1:747901701678:layer:dev-calling-cron-layer:1"]
+      layers           = ["arn:aws:lambda:us-east-1:${local.aws_account_id}:layer:dev-calling-cron-layer:1"]
       filename         = var.lambda_artifacts["qa_manual_interview"]
       source_code_hash = "Hgu5rHkpkYsE1UXaXWXartGaPjHwzA3CXb89QAq8h4Y="
       tracing_config = [
@@ -87,7 +87,7 @@ locals {
       target = [
         {
           function_key = "qa_manual_interview"
-          role_arn     = "arn:aws:iam::747901701678:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_d8bb689622"
+          role_arn     = "arn:aws:iam::${local.aws_account_id}:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_d8bb689622"
           input        = null
           retry_policy = [
             {

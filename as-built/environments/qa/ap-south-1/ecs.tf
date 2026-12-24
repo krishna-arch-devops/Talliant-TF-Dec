@@ -30,7 +30,7 @@ locals {
     "talliant_kokoro_tts_qa_service" = {
       name                               = "talliant-kokoro-tts-qa-service"
       cluster_key                        = "talliant_qa_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/talliant-kokoro-tts-qa-service:8"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/talliant-kokoro-tts-qa-service:8"
       desired_count                      = 0
       platform_version                   = local.platform_versions.fargate.current
       health_check_grace_period_seconds  = 15
@@ -69,7 +69,7 @@ locals {
       service_connect_configuration = [
         {
           enabled   = true
-          namespace = "arn:aws:servicediscovery:ap-south-1:747901701678:namespace/ns-7ommt5anpmyil43e"
+          namespace = "arn:aws:servicediscovery:ap-south-1:${local.aws_account_id}:namespace/ns-7ommt5anpmyil43e"
           log_configuration = [
             {
               log_driver = "awslogs"
@@ -94,7 +94,7 @@ locals {
     "talliant_qa_interview_recorder_egress_service" = {
       name                               = "talliant-qa-interview-recorder-egress-service"
       cluster_key                        = "talliant_qa_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/talliant-qa-interview-recorder-egress:19"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/talliant-qa-interview-recorder-egress:19"
       desired_count                      = 0
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.current
@@ -127,7 +127,7 @@ locals {
       service_connect_configuration = [
         {
           enabled   = true
-          namespace = "arn:aws:servicediscovery:ap-south-1:747901701678:namespace/ns-7ommt5anpmyil43e"
+          namespace = "arn:aws:servicediscovery:ap-south-1:${local.aws_account_id}:namespace/ns-7ommt5anpmyil43e"
           log_configuration = [
             {
               log_driver = "awslogs"
@@ -140,7 +140,7 @@ locals {
     "talliant_qa_interview_ui_svc" = {
       name                               = "talliant-qa-interview-ui-svc"
       cluster_key                        = "talliant_qa_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/talliant-qa-interview-ui:33"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/talliant-qa-interview-ui:33"
       desired_count                      = 0
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.current
@@ -181,7 +181,7 @@ locals {
     "talliant_qa_livekit_agent_task_service" = {
       name                               = "talliant-qa-livekit-agent-task-service"
       cluster_key                        = "talliant_qa_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/talliant-qa-livekit-agent-task:86"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/talliant-qa-livekit-agent-task:86"
       desired_count                      = 0
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.pinned
@@ -214,7 +214,7 @@ locals {
       service_connect_configuration = [
         {
           enabled   = true
-          namespace = "arn:aws:servicediscovery:ap-south-1:747901701678:namespace/ns-7ommt5anpmyil43e"
+          namespace = "arn:aws:servicediscovery:ap-south-1:${local.aws_account_id}:namespace/ns-7ommt5anpmyil43e"
           log_configuration = [
             {
               log_driver = "awslogs"
@@ -227,7 +227,7 @@ locals {
     "talliant_qa_livekit_server" = {
       name                               = "talliant-qa-livekit-server"
       cluster_key                        = "talliant_qa_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/talliant-qa-livekit-server-task:12"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/talliant-qa-livekit-server-task:12"
       desired_count                      = 0
       launch_type                        = "FARGATE"
       platform_version                   = local.platform_versions.fargate.current
@@ -277,7 +277,7 @@ locals {
       service_connect_configuration = [
         {
           enabled   = true
-          namespace = "arn:aws:servicediscovery:ap-south-1:747901701678:namespace/ns-7ommt5anpmyil43e"
+          namespace = "arn:aws:servicediscovery:ap-south-1:${local.aws_account_id}:namespace/ns-7ommt5anpmyil43e"
           log_configuration = [
             {
               log_driver = "awslogs"
@@ -302,7 +302,7 @@ locals {
     "talliant_qa_redis_service" = {
       name                               = "talliant-qa-redis-service"
       cluster_key                        = "talliant_qa_ecs_cluster"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/talliant-qa-redis:12"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/talliant-qa-redis:12"
       desired_count                      = 0
       platform_version                   = local.platform_versions.fargate.current
       health_check_grace_period_seconds  = 0
@@ -341,7 +341,7 @@ locals {
       service_connect_configuration = [
         {
           enabled   = true
-          namespace = "arn:aws:servicediscovery:ap-south-1:747901701678:namespace/ns-7ommt5anpmyil43e"
+          namespace = "arn:aws:servicediscovery:ap-south-1:${local.aws_account_id}:namespace/ns-7ommt5anpmyil43e"
           service = [
             {
               port_name      = "redis"
@@ -365,8 +365,8 @@ locals {
       cpu                      = "2048"
       memory                   = "4096"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions = jsonencode([for container in jsondecode(file("${path.module}/containers/talliant_kokoro_tts_qa_service_8.json")) : merge(container, {
         environment = [for name in local.ecs_environment_names["talliant-kokoro-tts-qa-service:8"] : {
@@ -421,8 +421,8 @@ locals {
       cpu                      = "4096"
       memory                   = "8192"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions = jsonencode([for container in jsondecode(file("${path.module}/containers/talliant_qa_interview_recorder_egress_19.json")) : merge(container, {
         environment = [for name in local.ecs_environment_names["talliant-qa-interview-recorder-egress:19"] : {
@@ -462,8 +462,8 @@ locals {
       cpu                      = "1024"
       memory                   = "3072"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-qa-interview-ui:33"]
       expected_containers      = local.expected_containers["talliant-qa-interview-ui:33"]
@@ -480,8 +480,8 @@ locals {
       cpu                      = "4096"
       memory                   = "8192"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-qa-livekit-agent-task:86"]
       expected_containers      = local.expected_containers["talliant-qa-livekit-agent-task:86"]
@@ -516,8 +516,8 @@ locals {
       cpu                      = "2048"
       memory                   = "4096"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions = jsonencode([for container in jsondecode(file("${path.module}/containers/talliant_qa_livekit_server_task_12.json")) : merge(container, {
         environment = [for name in local.ecs_environment_names["talliant-qa-livekit-server-task:12"] : {
@@ -538,7 +538,7 @@ locals {
       cpu                      = "1024"
       memory                   = "2048"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole-redis"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole-redis"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = file("${path.module}/containers/talliant_qa_redis_12.json")
       tags                     = {}

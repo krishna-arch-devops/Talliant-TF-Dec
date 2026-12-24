@@ -2,7 +2,7 @@ locals {
   lambda_function = {
     "dev_auto_scale_in" = {
       function_name    = "dev-auto-scale-in"
-      role             = "arn:aws:iam::747901701678:role/dev-auto-scale-in-role-yymykzsr"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/dev-auto-scale-in-role-yymykzsr"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["environments/dev/ap-south-1"]["dev_auto_scale_in"]
       timeout          = 3
@@ -35,7 +35,7 @@ locals {
     }
     "dev_interview_capacity_scaler" = {
       function_name    = "dev-interview-capacity-scaler"
-      role             = "arn:aws:iam::747901701678:role/service-role/dev-interview-capacity-scaler-role-8cqu5sxn"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/service-role/dev-interview-capacity-scaler-role-8cqu5sxn"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["environments/dev/ap-south-1"]["dev_interview_capacity_scaler"]
       timeout          = 30
@@ -68,7 +68,7 @@ locals {
     }
     "start_stop_dev_services" = {
       function_name    = "start-stop-DEV-services"
-      role             = "arn:aws:iam::747901701678:role/lambda-ecs-service-control-role"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/lambda-ecs-service-control-role"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["environments/dev/ap-south-1"]["start_stop_dev_services"]
       timeout          = 60
@@ -113,7 +113,7 @@ locals {
       target = [
         {
           function_key = "dev_auto_scale_in"
-          role_arn     = "arn:aws:iam::747901701678:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_f8dc9be5ad"
+          role_arn     = "arn:aws:iam::${local.aws_account_id}:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_f8dc9be5ad"
           input        = null
           retry_policy = [
             {
@@ -140,7 +140,7 @@ locals {
       target = [
         {
           function_key = "dev_interview_capacity_scaler"
-          role_arn     = "arn:aws:iam::747901701678:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_037fd68ebb"
+          role_arn     = "arn:aws:iam::${local.aws_account_id}:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_037fd68ebb"
           input        = "{\n    \"source\": \"eventbridge-scheduler\",\n    \"action\": \"scale_interview_capacity\"\n}"
           retry_policy = [
             {
@@ -166,7 +166,7 @@ locals {
       target = [
         {
           function_key = "start_stop_dev_services"
-          role_arn     = "arn:aws:iam::747901701678:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_7ee24810cc"
+          role_arn     = "arn:aws:iam::${local.aws_account_id}:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_7ee24810cc"
           input        = "{\n    \"action\": \"start\"\n}"
           retry_policy = [
             {
@@ -192,7 +192,7 @@ locals {
       target = [
         {
           function_key = "start_stop_dev_services"
-          role_arn     = "arn:aws:iam::747901701678:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_23789f48a6"
+          role_arn     = "arn:aws:iam::${local.aws_account_id}:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_23789f48a6"
           input        = "{\n    \"action\": \"stop\"\n}"
           retry_policy = [
             {

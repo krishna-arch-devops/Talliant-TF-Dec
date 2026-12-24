@@ -72,7 +72,7 @@ locals {
       port              = 443
       protocol          = "TLS"
       ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
-      certificate_arn   = "arn:aws:acm:ap-south-1:747901701678:certificate/fd8b12f3-bfb5-4ab6-9cde-e9ea0712a3d5"
+      certificate_arn   = "arn:aws:acm:ap-south-1:${local.aws_account_id}:certificate/fd8b12f3-bfb5-4ab6-9cde-e9ea0712a3d5"
       default_action = [
         {
           type  = "forward"
@@ -137,7 +137,7 @@ locals {
       port              = 443
       protocol          = "HTTPS"
       ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
-      certificate_arn   = "arn:aws:acm:ap-south-1:747901701678:certificate/fd8b12f3-bfb5-4ab6-9cde-e9ea0712a3d5"
+      certificate_arn   = "arn:aws:acm:ap-south-1:${local.aws_account_id}:certificate/fd8b12f3-bfb5-4ab6-9cde-e9ea0712a3d5"
       default_action = [
         {
           type  = "forward"
@@ -280,7 +280,7 @@ locals {
             {
               target_group = [
                 {
-                  arn    = "arn:aws:elasticloadbalancing:ap-south-1:747901701678:targetgroup/Talliant-web-nextjs-tg/625f181c4dab3425"
+                  arn    = "arn:aws:elasticloadbalancing:ap-south-1:${local.aws_account_id}:targetgroup/Talliant-web-nextjs-tg/625f181c4dab3425"
                   weight = 4
                 },
               ]

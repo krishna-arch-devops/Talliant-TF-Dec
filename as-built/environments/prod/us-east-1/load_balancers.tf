@@ -20,7 +20,7 @@ locals {
       port              = 443
       protocol          = "HTTPS"
       ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-Res-2021-06"
-      certificate_arn   = "arn:aws:acm:us-east-1:747901701678:certificate/115baab9-d233-4292-907d-a3ff97e7ed2c"
+      certificate_arn   = "arn:aws:acm:us-east-1:${local.aws_account_id}:certificate/115baab9-d233-4292-907d-a3ff97e7ed2c"
       default_action = [
         {
           type  = "forward"

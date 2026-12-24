@@ -8,7 +8,7 @@ locals {
       allocated_storage                   = 20
       storage_type                        = "gp3"
       storage_encrypted                   = true
-      kms_key_id                          = "arn:aws:kms:ap-south-1:747901701678:key/65ac4cb6-644c-4ddc-b370-9ca0b204bd2f"
+      kms_key_id                          = "arn:aws:kms:ap-south-1:${local.aws_account_id}:key/65ac4cb6-644c-4ddc-b370-9ca0b204bd2f"
       multi_az                            = false
       publicly_accessible                 = false
       port                                = 3306
@@ -28,7 +28,7 @@ locals {
       tags                                = {}
       enabled_cloudwatch_logs_exports     = ["audit", "error", "general", "iam-db-auth-error", "slowquery"]
       monitoring_interval                 = 60
-      monitoring_role_arn                 = "arn:aws:iam::747901701678:role/rds-monitoring-role"
+      monitoring_role_arn                 = "arn:aws:iam::${local.aws_account_id}:role/rds-monitoring-role"
       ca_cert_identifier                  = "rds-ca-rsa2048-g1"
       performance_insights_enabled        = false
       database_insights_mode              = "standard"

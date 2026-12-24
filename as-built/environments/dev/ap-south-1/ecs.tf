@@ -27,8 +27,8 @@ locals {
   ecs_service = {
     "talliantweb_dev_task_service" = {
       name                               = "Talliantweb-dev-task-service"
-      cluster                            = "arn:aws:ecs:ap-south-1:747901701678:cluster/Talliantweb-cluster"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/Talliantweb-dev-task:48"
+      cluster                            = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:cluster/Talliantweb-cluster"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/Talliantweb-dev-task:48"
       desired_count                      = 1
       platform_version                   = local.platform_versions.fargate.pinned
       health_check_grace_period_seconds  = 0
@@ -66,7 +66,7 @@ locals {
       ]
       load_balancer = [
         {
-          target_group_arn = "arn:aws:elasticloadbalancing:ap-south-1:747901701678:targetgroup/Talliant-web-nextjs-tg/625f181c4dab3425"
+          target_group_arn = "arn:aws:elasticloadbalancing:ap-south-1:${local.aws_account_id}:targetgroup/Talliant-web-nextjs-tg/625f181c4dab3425"
           container_name   = "Main"
           container_port   = 3000
         },
@@ -75,7 +75,7 @@ locals {
     "livekit_agent_develop_service" = {
       name                               = "livekit-agent-develop-service"
       cluster_key                        = "livekit_interview_develop"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/livekit-agent-develop:230"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/livekit-agent-develop:230"
       desired_count                      = 1
       platform_version                   = local.platform_versions.fargate.pinned
       health_check_grace_period_seconds  = 0
@@ -114,7 +114,7 @@ locals {
       service_connect_configuration = [
         {
           enabled   = true
-          namespace = "arn:aws:servicediscovery:ap-south-1:747901701678:namespace/ns-c5sijxwtlkxfxs5l"
+          namespace = "arn:aws:servicediscovery:ap-south-1:${local.aws_account_id}:namespace/ns-c5sijxwtlkxfxs5l"
           log_configuration = [
             {
               log_driver = "awslogs"
@@ -127,7 +127,7 @@ locals {
     "livekit_server_develop_service" = {
       name                               = "livekit-server-develop-service-"
       cluster_key                        = "livekit_interview_develop"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/livekit-server-develop:20"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/livekit-server-develop:20"
       desired_count                      = 1
       platform_version                   = local.platform_versions.fargate.current
       health_check_grace_period_seconds  = 500
@@ -183,7 +183,7 @@ locals {
       service_connect_configuration = [
         {
           enabled   = true
-          namespace = "arn:aws:servicediscovery:ap-south-1:747901701678:namespace/ns-c5sijxwtlkxfxs5l"
+          namespace = "arn:aws:servicediscovery:ap-south-1:${local.aws_account_id}:namespace/ns-c5sijxwtlkxfxs5l"
           log_configuration = [
             {
               log_driver = "awslogs"
@@ -218,7 +218,7 @@ locals {
     "livekitui_develop_service" = {
       name                               = "livekitui-develop-service"
       cluster_key                        = "livekit_interview_develop"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/livekit-ui-develop:54"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/livekit-ui-develop:54"
       desired_count                      = 1
       platform_version                   = local.platform_versions.fargate.current
       health_check_grace_period_seconds  = 15
@@ -265,7 +265,7 @@ locals {
     "talliant_interview_recorder_egress_develop_service" = {
       name                               = "talliant-interview-recorder-egress-develop-service"
       cluster_key                        = "livekit_interview_develop"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/talliant-interview-recorder-egress-develop:52"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/talliant-interview-recorder-egress-develop:52"
       desired_count                      = 2
       platform_version                   = local.platform_versions.fargate.pinned
       health_check_grace_period_seconds  = 0
@@ -304,7 +304,7 @@ locals {
       service_connect_configuration = [
         {
           enabled   = true
-          namespace = "arn:aws:servicediscovery:ap-south-1:747901701678:namespace/ns-c5sijxwtlkxfxs5l"
+          namespace = "arn:aws:servicediscovery:ap-south-1:${local.aws_account_id}:namespace/ns-c5sijxwtlkxfxs5l"
           log_configuration = [
             {
               log_driver = "awslogs"
@@ -317,7 +317,7 @@ locals {
     "talliant_interview_redis_develop_service" = {
       name                               = "talliant-interview-redis-develop-service"
       cluster_key                        = "livekit_interview_develop"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/talliant-interview-redis-develop:8"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/talliant-interview-redis-develop:8"
       desired_count                      = 1
       platform_version                   = local.platform_versions.fargate.current
       health_check_grace_period_seconds  = 0
@@ -356,7 +356,7 @@ locals {
       service_connect_configuration = [
         {
           enabled   = true
-          namespace = "arn:aws:servicediscovery:ap-south-1:747901701678:namespace/ns-c5sijxwtlkxfxs5l"
+          namespace = "arn:aws:servicediscovery:ap-south-1:${local.aws_account_id}:namespace/ns-c5sijxwtlkxfxs5l"
           log_configuration = [
             {
               log_driver = "awslogs"
@@ -381,7 +381,7 @@ locals {
     "talliant_kokoro_tts_dev_service" = {
       name                               = "talliant-kokoro-tts-dev-service"
       cluster_key                        = "livekit_interview_develop"
-      task_definition                    = "arn:aws:ecs:ap-south-1:747901701678:task-definition/talliant-kokoro-tts-dev:36"
+      task_definition                    = "arn:aws:ecs:ap-south-1:${local.aws_account_id}:task-definition/talliant-kokoro-tts-dev:36"
       desired_count                      = 2
       platform_version                   = local.platform_versions.fargate.pinned
       health_check_grace_period_seconds  = 15
@@ -427,7 +427,7 @@ locals {
       service_connect_configuration = [
         {
           enabled   = true
-          namespace = "arn:aws:servicediscovery:ap-south-1:747901701678:namespace/ns-c5sijxwtlkxfxs5l"
+          namespace = "arn:aws:servicediscovery:ap-south-1:${local.aws_account_id}:namespace/ns-c5sijxwtlkxfxs5l"
           log_configuration = [
             {
               log_driver = "awslogs"
@@ -457,8 +457,8 @@ locals {
       cpu                      = "1024"
       memory                   = "2048"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["Talliantweb-dev-task:48"]
       expected_containers      = local.expected_containers["Talliantweb-dev-task:48"]
@@ -475,8 +475,8 @@ locals {
       cpu                      = "4096"
       memory                   = "8192"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["livekit-agent-develop:230"]
       expected_containers      = local.expected_containers["livekit-agent-develop:230"]
@@ -511,8 +511,8 @@ locals {
       cpu                      = "4096"
       memory                   = "8192"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions = jsonencode([for container in jsondecode(file("${path.module}/containers/livekit_server_develop_20.json")) : merge(container, {
         environment = [for name in local.ecs_environment_names["livekit-server-develop:20"] : {
@@ -533,8 +533,8 @@ locals {
       cpu                      = "1024"
       memory                   = "2048"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["livekit-ui-develop:54"]
       expected_containers      = local.expected_containers["livekit-ui-develop:54"]
@@ -551,8 +551,8 @@ locals {
       cpu                      = "4096"
       memory                   = "8192"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-interview-recorder-egress-develop:52"]
       expected_containers      = local.expected_containers["talliant-interview-recorder-egress-develop:52"]
@@ -588,8 +588,8 @@ locals {
       cpu                      = "1024"
       memory                   = "2048"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = file("${path.module}/containers/talliant_interview_redis_develop_8.json")
       tags                     = {}
@@ -605,8 +605,8 @@ locals {
       cpu                      = "2048"
       memory                   = "4096"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
-      task_role_arn            = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-kokoro-tts-dev:36"]
       expected_containers      = local.expected_containers["talliant-kokoro-tts-dev:36"]

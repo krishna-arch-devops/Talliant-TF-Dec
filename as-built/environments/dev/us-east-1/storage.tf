@@ -88,13 +88,13 @@ locals {
       lambda_function = [
         {
           id                  = "866ea8d0-3d87-4420-9dff-743316425324"
-          lambda_function_arn = "arn:aws:lambda:us-east-1:747901701678:function:Talliant-process-resume-upload-by-hr-prod"
+          lambda_function_arn = "arn:aws:lambda:us-east-1:${local.aws_account_id}:function:Talliant-process-resume-upload-by-hr-prod"
           events              = ["s3:ObjectCreated:*"]
           filter_prefix       = "initial_resume_upload/"
         },
         {
           id                  = "0472e700-ffcc-4197-af0d-22be07a2c9bf"
-          lambda_function_arn = "arn:aws:lambda:us-east-1:747901701678:function:trigger-Proctoring-dev"
+          lambda_function_arn = "arn:aws:lambda:us-east-1:${local.aws_account_id}:function:trigger-Proctoring-dev"
           events              = ["s3:ObjectCreated:*"]
           filter_prefix       = "interview_recordings/"
         },

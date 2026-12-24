@@ -2,7 +2,7 @@ locals {
   lambda_function = {
     "start_stop_qa_services" = {
       function_name    = "start-stop-QA-services"
-      role             = "arn:aws:iam::747901701678:role/lambda-ecs-service-control-role"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/lambda-ecs-service-control-role"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["environments/qa/ap-south-1"]["start_stop_qa_services"]
       timeout          = 60
@@ -46,7 +46,7 @@ locals {
       target = [
         {
           function_key = "start_stop_qa_services"
-          role_arn     = "arn:aws:iam::747901701678:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_ebd3b4eded"
+          role_arn     = "arn:aws:iam::${local.aws_account_id}:role/service-role/Amazon_EventBridge_Scheduler_LAMBDA_ebd3b4eded"
           input        = "{\n    \"action\": \"stop\"\n}"
           retry_policy = [
             {

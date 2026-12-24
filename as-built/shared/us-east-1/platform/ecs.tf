@@ -7,7 +7,7 @@ locals {
       cpu                      = "1024"
       memory                   = "3072"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/ecsTaskExecutionRole"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/ecsTaskExecutionRole"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-calling-task:55"]
       expected_containers      = local.expected_containers["talliant-calling-task:55"]
@@ -29,8 +29,8 @@ locals {
       cpu                      = "512"
       memory                   = "1024"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-exec-role"
-      task_role_arn            = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-role"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-exec-role"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-role"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-candidate-portal-task:48"]
       expected_containers      = local.expected_containers["talliant-candidate-portal-task:48"]
@@ -41,8 +41,8 @@ locals {
       cpu                      = "1024"
       memory                   = "2048"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-exec-role"
-      task_role_arn            = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-role"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-exec-role"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-role"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-crons-task:60"]
       expected_containers      = local.expected_containers["talliant-crons-task:60"]
@@ -53,8 +53,8 @@ locals {
       cpu                      = "1024"
       memory                   = "2048"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-exec-role"
-      task_role_arn            = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-role"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-exec-role"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-role"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-email-task:50"]
       expected_containers      = local.expected_containers["talliant-email-task:50"]
@@ -70,8 +70,8 @@ locals {
       cpu                      = "1024"
       memory                   = "3072"
       network_mode             = "awsvpc"
-      execution_role_arn       = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-exec-role"
-      task_role_arn            = "arn:aws:iam::747901701678:role/talliantqa-ecs-task-exec-role"
+      execution_role_arn       = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-exec-role"
+      task_role_arn            = "arn:aws:iam::${local.aws_account_id}:role/talliantqa-ecs-task-exec-role"
       requires_compatibilities = ["FARGATE"]
       container_definitions    = var.ecs_container_definitions["talliant-profile-task:136"]
       expected_containers      = local.expected_containers["talliant-profile-task:136"]

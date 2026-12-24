@@ -3,7 +3,7 @@ locals {
     "ecs_service_events_to_sns_id7a0f3622_c6b1_4022_b003_19126530a2db" = {
       rule_key       = "ecs_service_events_to_sns"
       target_id      = "Id7a0f3622-c6b1-4022-b003-19126530a2db"
-      role_arn       = "arn:aws:iam::747901701678:role/service-role/Amazon_EventBridge_Invoke_Sns_690432928"
+      role_arn       = "arn:aws:iam::${local.aws_account_id}:role/service-role/Amazon_EventBridge_Invoke_Sns_690432928"
       arn            = module.shared_integration.topic_arns["ecs_scaling_alerts_topic"]
       event_bus_name = "default"
     }
@@ -20,14 +20,14 @@ locals {
   lambda_function = {
     "manual_interview_lamda" = {
       function_name    = "manual_interview_lamda"
-      role             = "arn:aws:iam::747901701678:role/service-role/manual_interview_lamda-role-wzapsc9k"
+      role             = "arn:aws:iam::${local.aws_account_id}:role/service-role/manual_interview_lamda-role-wzapsc9k"
       handler          = "lambda_function.lambda_handler"
       runtime          = local.platform_versions.lambda["shared/us-east-1/platform"]["manual_interview_lamda"]
       timeout          = 180
       memory_size      = 128
       architectures    = ["x86_64"]
       package_type     = "Zip"
-      layers           = ["arn:aws:lambda:us-east-1:747901701678:layer:dev-calling-cron-layer:1"]
+      layers           = ["arn:aws:lambda:us-east-1:${local.aws_account_id}:layer:dev-calling-cron-layer:1"]
       filename         = var.lambda_artifacts["manual_interview_lamda"]
       source_code_hash = "FriRmouhCchsXoqIJcOV4M5w6QzCFz0OLxc+dlrCtuo="
       tracing_config = [
